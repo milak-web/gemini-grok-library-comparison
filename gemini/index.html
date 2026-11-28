@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioDesk — Library Borrowing & Catalog System</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f5;
+      --text: #16191f;
+      --text-muted: #5c6573;
+      --border: #dfe3ea;
+      --primary: #1f5eff;
+      --primary-hover: #1749cc;
+      --primary-soft: #eaf0ff;
+      --success-bg: #e7f7ed;
+      --success-text: #146c38;
+      --warn-bg: #fff5e5;
+      --warn-text: #9a5b00;
+      --danger-bg: #fdecec;
+      --danger-text: #b42318;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 9px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .book-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .book-genre {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .book-title {
+      margin: 3px 0 2px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .book-author {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .pill-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .book-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--surface-subtle);
+      padding-top: 10px;
+    }
+
+    .book-notes {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 6px 0 0;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-danger {
+      background: var(--surface);
+      border-color: #f3c2be;
+      color: var(--danger-text);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .modal p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">FD</div>
+        <span>FolioDesk Library</span>
+      </div>
+      <nav aria-label="Primary sections">
+        <button class="nav-btn active" data-tab="catalog">Catalog & Borrow</button>
+        <button class="nav-btn" data-tab="loans">Active Loans (<span id="nav-loan-count">0</span>)</button>
+        <button class="nav-btn" data-tab="admin">Admin Panel</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-grid" aria-label="Library summary">
+      <div class="stat-card">
+        <div class="stat-label">Total Titles</div>
+        <div class="stat-value" id="stat-titles">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Available Copies</div>
+        <div class="stat-value" id="stat-available">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Checked Out</div>
+        <div class="stat-value" id="stat-checked-out">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Overdue Loans</div>
+        <div class="stat-value" id="stat-overdue">0</div>
+      </div>
+    </section>
+
+    <!-- CATALOG TAB -->
+    <section id="tab-catalog">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input id="search-input" type="text" placeholder="Search by title, author, or ISBN..." aria-label="Search books" />
+        </div>
+        <select id="genre-filter" style="width: auto; min-width: 150px;" aria-label="Filter by genre">
+          <option value="ALL">All Genres</option>
+        </select>
+        <div class="filter-group" role="group" aria-label="Availability filter">
+          <button class="chip-btn active" data-avail="ALL">All</button>
+          <button class="chip-btn" data-avail="AVAILABLE">Available</button>
+          <button class="chip-btn" data-avail="UNAVAILABLE">Out of Stock</button>
+        </div>
+      </div>
+      <div id="catalog-list" class="catalog-grid"></div>
+    </section>
+
+    <!-- LOANS TAB -->
+    <section id="tab-loans" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Borrowed Books & Due Dates</h2>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Return books here to restore shelf availability</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Book</th>
+                <th>Borrower</th>
+                <th>Borrowed</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="loans-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section id="tab-admin" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="admin-form-title">Add New Book</h2>
+          <button class="btn btn-secondary hidden" id="cancel-edit-btn" type="button">Cancel Edit</button>
+        </div>
+        <form id="book-form">
+          <input type="hidden" id="edit-book-id" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="book-title">Title *</label>
+              <input id="book-title" type="text" required placeholder="e.g., Designing Data-Intensive Applications" />
+            </div>
+            <div class="field">
+              <label for="book-author">Author *</label>
+              <input id="book-author" type="text" required placeholder="e.g., Martin Kleppmann" />
+            </div>
+            <div class="field">
+              <label for="book-genre">Genre *</label>
+              <input id="book-genre" type="text" required placeholder="e.g., Technology" />
+            </div>
+            <div class="field">
+              <label for="book-isbn">ISBN</label>
+              <input id="book-isbn" type="text" placeholder="e.g., 978-1449373320" />
+            </div>
+            <div class="field">
+              <label for="book-copies">Total Copies *</label>
+              <input id="book-copies" type="number" min="1" max="500" value="1" required />
+            </div>
+            <div class="field field-full">
+              <label for="book-notes">Shelf / Summary Notes</label>
+              <textarea id="book-notes" rows="2" placeholder="Optional notes, edition, or shelf location..."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="save-book-btn">Add Book to Catalog</button>
+            <button class="btn btn-secondary" type="button" id="reset-demo-btn">Reset Sample Data</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Manage Catalog Inventory</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>ISBN</th>
+                <th>Copies (Avail / Total)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-books-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BORROW MODAL -->
+  <div class="modal-backdrop" id="borrow-modal" role="dialog" aria-modal="true" aria-labelledby="borrow-modal-title">
+    <div class="modal">
+      <h3 id="borrow-modal-title">Borrow Book</h3>
+      <p id="borrow-modal-subtitle"></p>
+      <form id="borrow-form" class="modal-stack">
+        <input type="hidden" id="borrow-book-id" />
+        <div class="field">
+          <label for="borrower-name">Borrower Name *</label>
+          <input id="borrower-name" type="text" required placeholder="Full name or member ID" />
+        </div>
+        <div class="field">
+          <label for="borrow-days">Loan Period (Days)</label>
+          <input id="borrow-days" type="number" min="1" max="90" value="14" required />
+        </div>
+        <div class="field">
+          <label for="borrow-due-date">Calculated Due Date</label>
+          <input id="borrow-due-date" type="date" required />
+        </div>
+        <div class="form-actions" style="justify-content: flex-end; margin-top: 6px;">
+          <button class="btn btn-secondary" type="button" id="close-borrow-modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Confirm Loan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "foliodesk_library_v1";
+
+    const DEFAULT_DATA = {
+      books: [
+        {
+          id: "b-1",
+          title: "The Pragmatic Programmer",
+          author: "David Thomas & Andrew Hunt",
+          genre: "Technology",
+          isbn: "978-0135957059",
+          totalCopies: 3,
+          notes: "20th Anniversary Edition · Aisle B2"
+        },
+        {
+          id: "b-2",
+          title: "Clean Architecture",
+          author: "Robert C. Martin",
+          genre: "Technology",
+          isbn: "978-0134494166",
+          totalCopies: 2,
+          notes: "Software structure & boundaries · Aisle B2"
+        },
+        {
+          id: "b-3",
+          title: "Piranesi",
+          author: "Susanna Clarke",
+          genre: "Fiction",
+          isbn: "978-1635575637",
+          totalCopies: 2,
+          notes: "Fantasy mystery · Aisle F1"
+        },
+        {
+          id: "b-4",
+          title: "The Silk Roads",
+          author: "Peter Frankopan",
+          genre: "History",
+          isbn: "978-1101912379",
+          totalCopies: 1,
+          notes: "World history · Aisle H4"
+        },
+        {
+          id: "b-5",
+          title: "Thinking, Fast and Slow",
+          author: "Daniel Kahneman",
+          genre: "Psychology",
+          isbn: "978-0374533557",
+          totalCopies: 2,
+          notes: "Decision-making & cognitive biases · Aisle P3"
+        }
+      ],
+      loans: [
+        {
+          id: "l-1",
+          bookId: "b-1",
+          borrower: "Amina Al-Mansouri",
+          borrowedAt: daysOffsetISO(-18),
+          dueDate: daysOffsetISO(-4)
+        },
+        {
+          id: "l-2",
+          bookId: "b-3",
+          borrower: "Tariq Benali",
+          borrowedAt: daysOffsetISO(-3),
+          dueDate: daysOffsetISO(11)
+        }
+      ]
+    };
+
+    function daysOffsetISO(offsetDays) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function todayISO() {
+      return daysOffsetISO(0);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.books) || !Array.isArray(parsed.loans)) {
+          return structuredClone(DEFAULT_DATA);
+        }
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadState();
+    let activeTab = "catalog";
+    let availFilter = "ALL";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function activeLoansForBook(bookId) {
+      return state.loans.filter((l) => l.bookId === bookId);
+    }
+
+    function availableCopies(book) {
+      return Math.max(0, book.totalCopies - activeLoansForBook(book.id).length);
+    }
+
+    function isOverdue(dueDateStr) {
+      return dueDateStr < todayISO();
+    }
+
+    function isDueSoon(dueDateStr) {
+      if (isOverdue(dueDateStr)) return false;
+      const now = new Date(todayISO() + "T00:00:00");
+      const due = new Date(dueDateStr + "T00:00:00");
+      const diffDays = (due - now) / (1000 * 60 * 60 * 24);
+      return diffDays <= 2;
+    }
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderStats() {
+      const totalTitles = state.books.length;
+      const totalAvail = state.books.reduce((sum, b) => sum + availableCopies(b), 0);
+      const checkedOut = state.loans.length;
+      const overdueCount = state.loans.filter((l) => isOverdue(l.dueDate)).length;
+
+      document.getElementById("stat-titles").textContent = totalTitles;
+      document.getElementById("stat-available").textContent = totalAvail;
+      document.getElementById("stat-checked-out").textContent = checkedOut;
+      document.getElementById("stat-overdue").textContent = overdueCount;
+      document.getElementById("nav-loan-count").textContent = checkedOut;
+    }
+
+    function renderGenreFilter() {
+      const select = document.getElementById("genre-filter");
+      const current = select.value;
+      const genres = [...new Set(state.books.map((b) => b.genre.trim()).filter(Boolean))].sort();
+      select.innerHTML = `<option value="ALL">All Genres</option>` +
+        genres.map((g) => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join("");
+      if (genres.includes(current)) {
+        select.value = current;
+      }
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const genre = document.getElementById("genre-filter").value;
+      const container = document.getElementById("catalog-list");
+
+      const filtered = state.books.filter((book) => {
+        const avail = availableCopies(book);
+        if (availFilter === "AVAILABLE" && avail <= 0) return false;
+        if (availFilter === "UNAVAILABLE" && avail > 0) return false;
+        if (genre !== "ALL" && book.genre !== genre) return false;
+        if (!q) return true;
+        return (
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          (book.isbn || "").toLowerCase().includes(q) ||
+          book.genre.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No matching books found. Try clearing your search or filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((book) => {
+          const avail = availableCopies(book);
+          const pillClass = avail > 0 ? "pill-ok" : "pill-danger";
+          const pillText = avail > 0 ? `${avail} of ${book.totalCopies} Available` : "Checked Out";
+          return `
+            <article class="book-card">
+              <div>
+                <div class="book-top">
+                  <span class="book-genre">${escapeHTML(book.genre)}</span>
+                  <span class="pill ${pillClass}">${pillText}</span>
+                </div>
+                <h3 class="book-title">${escapeHTML(book.title)}</h3>
+                <div class="book-author">by ${escapeHTML(book.author)}</div>
+                ${book.notes ? `<p class="book-notes">${escapeHTML(book.notes)}</p>` : ""}
+              </div>
+              <div>
+                <div class="book-meta">
+                  <span>ISBN: ${escapeHTML(book.isbn || "—")}</span>
+                  <span>Total: ${book.totalCopies}</span>
+                </div>
+                <div style="margin-top: 12px;">
+                  <button
+                    class="btn btn-primary"
+                    style="width: 100%;"
+                    ${avail === 0 ? "disabled" : ""}
+                    data-borrow-id="${escapeHTML(book.id)}"
+                  >
+                    ${avail > 0 ? "Borrow Book" : "No Copies Available"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderLoans() {
+      const tbody = document.getElementById("loans-tbody");
+      if (!state.loans.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:28px;">No active loans right now.</td></tr>`;
+        return;
+      }
+
+      const sorted = [...state.loans].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      tbody.innerHTML = sorted
+        .map((loan) => {
+          const book = state.books.find((b) => b.id === loan.bookId);
+          const title = book ? book.title : "(Removed Title)";
+          const overdue = isOverdue(loan.dueDate);
+          const soon = isDueSoon(loan.dueDate);
+
+          let statusPill = `<span class="pill pill-ok">On Time</span>`;
+          if (overdue) {
+            statusPill = `<span class="pill pill-danger">Overdue</span>`;
+          } else if (soon) {
+            statusPill = `<span class="pill pill-warn">Due Soon</span>`;
+          }
+
+          return `
+            <tr>
+              <td><strong>${escapeHTML(title)}</strong></td>
+              <td>${escapeHTML(loan.borrower)}</td>
+              <td>${escapeHTML(loan.borrowedAt)}</td>
+              <td><strong>${escapeHTML(loan.dueDate)}</strong></td>
+              <td>${statusPill}</td>
+              <td>
+                <button class="btn btn-secondary" data-return-id="${escapeHTML(loan.id)}">Return Book</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("admin-books-tbody");
+      if (!state.books.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">Catalog is empty. Add a book above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.books
+        .map((book) => {
+          const avail = availableCopies(book);
+          const activeCount = activeLoansForBook(book.id).length;
+          return `
+            <tr>
+              <td><strong>${escapeHTML(book.title)}</strong></td>
+              <td>${escapeHTML(book.author)}</td>
+              <td>${escapeHTML(book.genre)}</td>
+              <td>${escapeHTML(book.isbn || "—")}</td>
+              <td>${avail} / ${book.totalCopies}</td>
+              <td>
+                <div class="row-actions">
+                  <button class="btn btn-secondary" data-edit-id="${escapeHTML(book.id)}">Edit</button>
+                  <button
+                    class="btn btn-danger"
+                    data-delete-id="${escapeHTML(book.id)}"
+                    ${activeCount > 0 ? 'disabled title="Return active loans before deleting"' : ""}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderGenreFilter();
+      renderCatalog();
+      renderLoans();
+      renderAdminTable();
+    }
+
+    // Tab switching
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("tab-catalog").classList.toggle("hidden", activeTab !== "catalog");
+        document.getElementById("tab-loans").classList.toggle("hidden", activeTab !== "loans");
+        document.getElementById("tab-admin").classList.toggle("hidden", activeTab !== "admin");
+      });
+    });
+
+    // Search & filters
+    document.getElementById("search-input").addEventListener("input", renderCatalog);
+    document.getElementById("genre-filter").addEventListener("change", renderCatalog);
+    document.querySelectorAll(".chip-btn").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        availFilter = chip.dataset.avail;
+        document.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", c === chip));
+        renderCatalog();
+      });
+    });
+
+    // Borrow modal logic
+    const borrowModal = document.getElementById("borrow-modal");
+    const borrowDaysInput = document.getElementById("borrow-days");
+    const borrowDueInput = document.getElementById("borrow-due-date");
+
+    function syncDueDateFromDays() {
+      const days = Math.max(1, parseInt(borrowDaysInput.value, 10) || 14);
+      borrowDueInput.value = daysOffsetISO(days);
+    }
+
+    borrowDaysInput.addEventListener("input", syncDueDateFromDays);
+
+    function openBorrowModal(bookId) {
+      const book = state.books.find((b) => b.id === bookId);
+      if (!book || availableCopies(book) <= 0) return;
+
+      document.getElementById("borrow-book-id").value = book.id;
+      document.getElementById("borrow-modal-title").textContent = `Borrow "${book.title}"`;
+      document.getElementById("borrow-modal-subtitle").textContent =
+        `Author: ${book.author} · ${availableCopies(book)} copy(ies) available`;
+      document.getElementById("borrower-name").value = "";
+      borrowDaysInput.value = 14;
+      syncDueDateFromDays();
+
+      borrowModal.classList.add("open");
+      document.getElementById("borrower-name").focus();
+    }
+
+    function closeBorrowModal() {
+      borrowModal.classList.remove("open");
+    }
+
+    document.getElementById("close-borrow-modal").addEventListener("click", closeBorrowModal);
+    borrowModal.addEventListener("click", (e) => {
+      if (e.target === borrowModal) closeBorrowModal();
+    });
+
+    document.getElementById("catalog-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-borrow-id]");
+      if (btn) openBorrowModal(btn.dataset.borrowId);
+    });
+
+    document.getElementById("borrow-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bookId = document.getElementById("borrow-book-id").value;
+      const borrower = document.getElementById("borrower-name").value.trim();
+      const dueDate = borrowDueInput.value;
+      const book = state.books.find((b) => b.id === bookId);
+
+      if (!book || availableCopies(book) <= 0 || !borrower || !dueDate) return;
+
+      state.loans.push({
+        id: "l-" + Date.now(),
+        bookId: book.id,
+        borrower,
+        borrowedAt: todayISO(),
+        dueDate
+      });
+      saveState();
+      closeBorrowModal();
+      renderAll();
+      showToast(`Checked out "${book.title}" to ${borrower}`);
+    });
+
+    // Return book
+    document.getElementById("loans-tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-return-id]");
+      if (!btn) return;
+      const loanId = btn.dataset.returnId;
+      const loan = state.loans.find((l) => l.id === loanId);
+      if (!loan) return;
+      const book = state.books.find((b) => b.id === loan.bookId);
+
+      state.loans = state.loans.filter((l) => l.id !== loanId);
+      saveState();
+      renderAll();
+      showToast(`Returned "${book ? book.title : "book"}"`);
+    });
+
+    // Admin Add / Edit / Delete
+    const bookForm = document.getElementById("book-form");
+    const editIdInput = document.getElementById("edit-book-id");
+    const adminFormTitle = document.getElementById("admin-form-title");
+    const saveBookBtn = document.getElementById("save-book-btn");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+
+    function resetAdminForm() {
+      editIdInput.value = "";
+      bookForm.reset();
+      document.getElementById("book-copies").value = 1;
+      adminFormTitle.textContent = "Add New Book";
+      saveBookBtn.textContent = "Add Book to Catalog";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    cancelEditBtn.addEventListener("click", resetAdminForm);
+
+    bookForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("book-title").value.trim();
+      const author = document.getElementById("book-author").value.trim();
+      const genre = document.getElementById("book-genre").value.trim();
+      const isbn = document.getElementById("book-isbn").value.trim();
+      const totalCopies = Math.max(1, parseInt(document.getElementById("book-copies").value, 10) || 1);
+      const notes = document.getElementById("book-notes").value.trim();
+
+      if (!title || !author || !genre) return;
+
+      const existingId = editIdInput.value;
+      if (existingId) {
+        const book = state.books.find((b) => b.id === existingId);
+        if (!book) return;
+        const activeCount = activeLoansForBook(book.id).length;
+        if (totalCopies < activeCount) {
+          showToast(`Cannot set copies below ${activeCount} active loan(s).`);
+          return;
+        }
+        book.title = title;
+        book.author = author;
+        book.genre = genre;
+        book.isbn = isbn;
+        book.totalCopies = totalCopies;
+        book.notes = notes;
+        saveState();
+        resetAdminForm();
+        renderAll();
+        showToast(`Updated "${title}"`);
+      } else {
+        state.books.unshift({
+          id: "b-" + Date.now(),
+          title,
+          author,
+          genre,
+          isbn,
+          totalCopies,
+          notes
+        });
+        saveState();
+        resetAdminForm();
+        renderAll();
+        showToast(`Added "${title}" to catalog`);
+      }
+    });
+
+    document.getElementById("admin-books-tbody").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-id]");
+      if (editBtn) {
+        const book = state.books.find((b) => b.id === editBtn.dataset.editId);
+        if (!book) return;
+        editIdInput.value = book.id;
+        document.getElementById("book-title").value = book.title;
+        document.getElementById("book-author").value = book.author;
+        document.getElementById("book-genre").value = book.genre;
+        document.getElementById("book-isbn").value = book.isbn || "";
+        document.getElementById("book-copies").value = book.totalCopies;
+        document.getElementById("book-notes").value = book.notes || "";
+        adminFormTitle.textContent = `Edit "${book.title}"`;
+        saveBookBtn.textContent = "Save Changes";
+        cancelEditBtn.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        const id = delBtn.dataset.deleteId;
+        if (activeLoansForBook(id).length > 0) {
+          showToast("Return active loans before deleting this book.");
+          return;
+        }
+        const book = state.books.find((b) => b.id === id);
+        state.books = state.books.filter((b) => b.id !== id);
+        saveState();
+        if (editIdInput.value === id) resetAdminForm();
+        renderAll();
+        showToast(`Removed "${book ? book.title : "book"}"`);
+      }
+    });
+
+    document.getElementById("reset-demo-btn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+      resetAdminForm();
+      renderAll();
+      showToast("Sample library data restored");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
