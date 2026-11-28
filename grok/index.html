@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Library Manager</title>
+  <title>إدارة المكتبة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -195,7 +195,7 @@ body {
 }
 .stat-chip strong { color: var(--text); font-weight: 600; }
 
-/* ===== Book Grid ===== */
+/* ===== الكتاب Grid ===== */
 .book-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -354,7 +354,7 @@ body {
   margin-bottom: 0.35rem;
 }
 
-/* ===== Admin Gate ===== */
+/* ===== المدير Gate ===== */
 .admin-gate {
   display: flex;
   justify-content: center;
@@ -622,6 +622,9 @@ body {
   }
 }
 
+
+/* Arabic presentation: identifiers and borrowing rules are unchanged. */
+html{direction:rtl}body,input,button,select,textarea,h1,h2,h3{font-family:Tahoma,Arial,sans-serif!important;letter-spacing:normal!important}th,td{text-align:start}.brand,.brand-title{letter-spacing:normal}.search-icon{left:auto;right:.85rem}.search-input{padding-inline-start:2.5rem;padding-inline-end:1rem}input[type="password"],input[autocomplete="username"],input[id*="isbn"]{direction:ltr;text-align:start}.actions{text-align:end}.auth-area{margin-left:0;margin-inline-start:auto}button,input,select,textarea{font-size:max(14px,1em)}.book-meta,.meta-tag{line-height:1.8}
 </style>
 </head>
 <body>
@@ -632,14 +635,14 @@ body {
         <div class="brand">
           <div class="brand-icon">📚</div>
           <div>
-            <h1 class="brand-title">Library Manager</h1>
-            <p class="brand-sub">Catalog · Borrow · Return</p>
+            <h1 class="brand-title">إدارة المكتبة</h1>
+            <p class="brand-sub">الفهرس · الاستعارة · الإرجاع</p>
           </div>
         </div>
         <nav class="nav">
-          <button class="nav-btn active" data-view="catalog">Catalog</button>
-          <button class="nav-btn" data-view="borrowed">Borrowed</button>
-          <button class="nav-btn" data-view="admin" id="nav-admin" hidden>Admin</button>
+          <button class="nav-btn active" data-view="catalog">الفهرس</button>
+          <button class="nav-btn" data-view="borrowed">معار</button>
+          <button class="nav-btn" data-view="admin" id="nav-admin" hidden>لوحة الإدارة</button>
         </nav>
         <div class="auth-area" id="auth-area">
           <!-- Populated by JS -->
@@ -649,23 +652,23 @@ body {
 
     <!-- Main Content -->
     <main class="main">
-      <!-- Catalog View -->
+      <!-- الفهرس View -->
       <section id="view-catalog" class="view active">
         <div class="toolbar">
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
-            <input type="search" id="search-input" placeholder="Search by title, author, ISBN, or genre…" autocomplete="off" />
+            <input type="search" id="search-input" placeholder="ابحث بالعنوان أو المؤلف أو الرقم الدولي أو التصنيف…" autocomplete="off" />
           </div>
           <div class="filter-group">
             <select id="status-filter">
-              <option value="all">All books</option>
-              <option value="available">Available</option>
-              <option value="borrowed">Borrowed</option>
+              <option value="all">جميع الكتب</option>
+              <option value="available">متاح</option>
+              <option value="borrowed">معار</option>
             </select>
             <select id="genre-filter">
-              <option value="all">All genres</option>
+              <option value="all">جميع التصنيفات</option>
             </select>
           </div>
         </div>
@@ -673,19 +676,19 @@ body {
         <div class="book-grid" id="book-grid"></div>
         <div class="empty-state" id="catalog-empty" hidden>
           <div class="empty-icon">📖</div>
-          <h3>No books found</h3>
-          <p>Try adjusting your search or filters, or add books in the Admin panel.</p>
+          <h3>لم يُعثر على كتب</h3>
+          <p>جرّب تغيير البحث أو عوامل التصفية، أو أضف كتبًا من لوحة الإدارة.</p>
         </div>
       </section>
 
-      <!-- Borrowed View -->
+      <!-- معار View -->
       <section id="view-borrowed" class="view">
         <div class="toolbar">
-          <h2 class="section-title">Currently Borrowed</h2>
+          <h2 class="section-title">الكتب المعارة حاليًا</h2>
           <div class="filter-group" id="borrowed-filter-wrap">
             <select id="borrowed-filter">
-              <option value="all">All loans</option>
-              <option value="mine">My loans</option>
+              <option value="all">جميع الإعارات</option>
+              <option value="mine">إعاراتي</option>
             </select>
           </div>
         </div>
@@ -693,13 +696,13 @@ body {
           <table class="data-table" id="borrowed-table">
             <thead>
               <tr>
-                <th>Title</th>
-                <th>Author</th>
-                <th>Borrower</th>
-                <th>Borrowed</th>
-                <th>Due Date</th>
-                <th>Status</th>
-                <th>Actions</th>
+                <th>العنوان</th>
+                <th>المؤلف</th>
+                <th>المستعير</th>
+                <th>معار</th>
+                <th>تاريخ الإرجاع</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
               </tr>
             </thead>
             <tbody id="borrowed-body"></tbody>
@@ -707,50 +710,50 @@ body {
         </div>
         <div class="empty-state" id="borrowed-empty" hidden>
           <div class="empty-icon">✅</div>
-          <h3>No borrowed books</h3>
-          <p>All books are currently available in the catalog.</p>
+          <h3>لا توجد كتب معارة</h3>
+          <p>جميع الكتب متاحة حاليًا في الفهرس.</p>
         </div>
       </section>
 
-      <!-- Admin View -->
+      <!-- المدير View -->
       <section id="view-admin" class="view">
         <div id="admin-denied" class="admin-gate" hidden>
           <div class="gate-card">
-            <h2>Admin Only</h2>
-            <p>You need an administrator account to manage the catalog.</p>
+            <h2>للمدير فقط</h2>
+            <p>تحتاج إلى حساب مدير لإدارة الفهرس.</p>
           </div>
         </div>
         <div id="admin-panel" hidden>
           <div class="toolbar">
-            <h2 class="section-title">Manage Books</h2>
-            <button class="btn btn-primary" id="btn-add-book">+ Add Book</button>
+            <h2 class="section-title">إدارة الكتب</h2>
+            <button class="btn btn-primary" id="btn-add-book">+ إضافة كتاب</button>
           </div>
           <div class="table-wrap">
             <table class="data-table" id="admin-table">
               <thead>
                 <tr>
-                  <th>Title</th>
-                  <th>Author</th>
-                  <th>ISBN</th>
-                  <th>Genre</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th>العنوان</th>
+                  <th>المؤلف</th>
+                  <th>الرقم الدولي للكتاب</th>
+                  <th>التصنيف</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
                 </tr>
               </thead>
               <tbody id="admin-body"></tbody>
             </table>
           </div>
           <div class="toolbar" style="margin-top:2rem">
-            <h2 class="section-title">Manage Users</h2>
+            <h2 class="section-title">إدارة المستخدمين</h2>
           </div>
           <div class="table-wrap">
             <table class="data-table" id="users-table">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Username</th>
-                  <th>Role</th>
-                  <th>Actions</th>
+                  <th>الاسم</th>
+                  <th>اسم المستخدم</th>
+                  <th>الصلاحية</th>
+                  <th>الإجراءات</th>
                 </tr>
               </thead>
               <tbody id="users-body"></tbody>
@@ -766,143 +769,143 @@ body {
     <div class="modal-backdrop"></div>
     <div class="modal-card">
       <header class="modal-header">
-        <h3 id="auth-modal-title">Sign In</h3>
+        <h3 id="auth-modal-title">تسجيل الدخول</h3>
         <button class="modal-close" data-close>&times;</button>
       </header>
       <div class="modal-body">
         <div class="auth-tabs">
-          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
-          <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+          <button type="button" class="auth-tab active" data-auth-tab="login">تسجيل الدخول</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">إنشاء حساب</button>
         </div>
 
         <form id="login-form" class="auth-form">
           <label>
-            Username
-            <input type="text" id="login-username" required autocomplete="username" placeholder="Username" />
+            اسم المستخدم
+            <input type="text" id="login-username" required autocomplete="username" placeholder="اسم المستخدم" />
           </label>
           <label>
-            Password
-            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Password" />
+            كلمة المرور
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="كلمة المرور" />
           </label>
           <p class="form-error" id="login-error" hidden></p>
           <div class="modal-actions">
-            <button type="submit" class="btn btn-primary" style="width:100%">Sign In</button>
+            <button type="submit" class="btn btn-primary" style="width:100%">تسجيل الدخول</button>
           </div>
           <p class="hint" style="text-align:center;margin-top:0.75rem">
-            Demo admin: <code>admin</code> / <code>admin</code>
+            حساب المدير التجريبي: <code>admin</code> / <code>admin</code>
           </p>
         </form>
 
         <form id="register-form" class="auth-form" hidden>
           <label>
-            Full Name
-            <input type="text" id="reg-name" required autocomplete="name" placeholder="Your full name" />
+            الاسم الكامل
+            <input type="text" id="reg-name" required autocomplete="name" placeholder="اسمك الكامل" />
           </label>
           <label>
-            Username
-            <input type="text" id="reg-username" required autocomplete="username" placeholder="Choose a username" minlength="3" />
+            اسم المستخدم
+            <input type="text" id="reg-username" required autocomplete="username" placeholder="اختر اسم مستخدم" minlength="3" />
           </label>
           <label>
-            Password
-            <input type="password" id="reg-password" required autocomplete="new-password" placeholder="At least 4 characters" minlength="4" />
+            كلمة المرور
+            <input type="password" id="reg-password" required autocomplete="new-password" placeholder="أربعة أحرف على الأقل" minlength="4" />
           </label>
           <label>
-            Confirm Password
-            <input type="password" id="reg-password2" required autocomplete="new-password" placeholder="Repeat password" />
+            تأكيد كلمة المرور
+            <input type="password" id="reg-password2" required autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" />
           </label>
           <p class="form-error" id="register-error" hidden></p>
           <div class="modal-actions">
-            <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+            <button type="submit" class="btn btn-primary" style="width:100%">إنشاء الحساب</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Borrow Modal -->
+  <!-- استعارة Modal -->
   <div class="modal" id="borrow-modal" hidden>
     <div class="modal-backdrop"></div>
     <div class="modal-card">
       <header class="modal-header">
-        <h3>Borrow Book</h3>
+        <h3>استعارة كتاب</h3>
         <button class="modal-close" data-close>&times;</button>
       </header>
       <form id="borrow-form" class="modal-body">
         <p class="modal-book-title" id="borrow-book-title"></p>
         <label>
-          Borrower
-          <input type="text" id="borrower-name" required placeholder="Full name" autocomplete="name" />
+          المستعير
+          <input type="text" id="borrower-name" required placeholder="الاسم الكامل" autocomplete="name" />
         </label>
         <label>
-          Loan Period (days)
+          مدة الإعارة (بالأيام)
           <select id="loan-days">
-            <option value="7">7 days</option>
-            <option value="14" selected>14 days</option>
-            <option value="21">21 days</option>
-            <option value="30">30 days</option>
+            <option value="7">٧ أيام</option>
+            <option value="14" selected>١٤ يومًا</option>
+            <option value="21">٢١ يومًا</option>
+            <option value="30">٣٠ يومًا</option>
           </select>
         </label>
-        <p class="due-preview">Due date: <strong id="due-preview">—</strong></p>
+        <p class="due-preview">تاريخ الإرجاع: <strong id="due-preview">—</strong></p>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
-          <button type="submit" class="btn btn-primary">Confirm Borrow</button>
+          <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+          <button type="submit" class="btn btn-primary">تأكيد الاستعارة</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Book Form Modal (Add / Edit) -->
+  <!-- الكتاب Form Modal (Add / تعديل) -->
   <div class="modal" id="book-modal" hidden>
     <div class="modal-backdrop"></div>
     <div class="modal-card">
       <header class="modal-header">
-        <h3 id="book-modal-title">Add Book</h3>
+        <h3 id="book-modal-title">إضافة كتاب</h3>
         <button class="modal-close" data-close>&times;</button>
       </header>
       <form id="book-form" class="modal-body">
         <input type="hidden" id="book-id" />
         <label>
-          Title *
-          <input type="text" id="book-title" required placeholder="Book title" />
+          العنوان *
+          <input type="text" id="book-title" required placeholder="عنوان الكتاب" />
         </label>
         <label>
-          Author *
-          <input type="text" id="book-author" required placeholder="Author name" />
+          المؤلف *
+          <input type="text" id="book-author" required placeholder="اسم المؤلف" />
         </label>
         <label>
-          ISBN
+          الرقم الدولي للكتاب
           <input type="text" id="book-isbn" placeholder="978-…" />
         </label>
         <label>
-          Genre
-          <input type="text" id="book-genre" placeholder="e.g. Fiction, Science, History" list="genre-list" />
+          التصنيف
+          <input type="text" id="book-genre" placeholder="مثال: الروايات، العلوم، التاريخ" list="genre-list" />
           <datalist id="genre-list"></datalist>
         </label>
         <label>
-          Year
-          <input type="number" id="book-year" min="1000" max="2100" placeholder="Publication year" />
+          السنة
+          <input type="number" id="book-year" min="1000" max="2100" placeholder="سنة النشر" />
         </label>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Book</button>
+          <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ الكتاب</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Confirm Modal -->
+  <!-- تأكيد Modal -->
   <div class="modal" id="confirm-modal" hidden>
     <div class="modal-backdrop"></div>
     <div class="modal-card modal-sm">
       <header class="modal-header">
-        <h3 id="confirm-title">Confirm</h3>
+        <h3 id="confirm-title">تأكيد</h3>
         <button class="modal-close" data-close>&times;</button>
       </header>
       <div class="modal-body">
         <p id="confirm-message"></p>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
-          <button type="button" class="btn btn-danger" id="confirm-action">Confirm</button>
+          <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+          <button type="button" class="btn btn-danger" id="confirm-action">تأكيد</button>
         </div>
       </div>
     </div>
@@ -912,7 +915,10 @@ body {
   <div class="toast" id="toast" hidden></div>
 
 <script>
-/* ===== Library Manager with Authentication ===== */
+const AR_SAMPLE_TEXT = {"To Kill a Mockingbird": "أن تقتل طائرًا محاكيًا", "Harper Lee": "هاربر لي", "George Orwell": "جورج أورويل", "Pride and Prejudice": "كبرياء وتحامل", "Jane Austen": "جين أوستن", "The Great Gatsby": "غاتسبي العظيم", "F. Scott Fitzgerald": "فرنسيس سكوت فيتزجيرالد", "Sapiens": "العاقل", "Yuval Noah Harari": "يوفال نوح هراري", "A Brief History of Time": "تاريخ موجز للزمان", "Stephen Hawking": "ستيفن هوكينغ", "The Hobbit": "الهوبيت", "J.R.R. Tolkien": "جون رونالد تولكين", "Dune": "كثيب", "Frank Herbert": "فرانك هربرت", "The Catcher in the Rye": "الحارس في حقل الشوفان", "J.D. Salinger": "جيروم ديفيد سالينجر", "Atomic Habits": "العادات الذرية", "James Clear": "جيمس كلير", "The Alchemist": "الخيميائي", "Paulo Coelho": "باولو كويلو", "Educated": "متعلّمة", "Tara Westover": "تارا ويستوفر", "The Pragmatic Programmer": "المبرمج العملي", "David Thomas & Andrew Hunt": "ديفيد توماس وأندرو هانت", "Clean Architecture": "البنية النظيفة", "Robert C. Martin": "روبرت سي مارتن", "Piranesi": "بيرانيزي", "Susanna Clarke": "سوزانا كلارك", "The Silk Roads": "طرق الحرير", "Peter Frankopan": "بيتر فرانكوبان", "Thinking, Fast and Slow": "التفكير، بسرعة وببطء", "Daniel Kahneman": "دانيال كانيمان", "Fiction": "روايات", "Science Fiction": "خيال علمي", "Romance": "رومانسية", "History": "تاريخ", "Science": "علوم", "Fantasy": "فانتازيا", "Self-Help": "تطوير الذات", "Memoir": "سيرة ذاتية", "Technology": "تقنية", "Psychology": "علم النفس", "Administrator": "مدير المكتبة", "20th Anniversary Edition · Aisle B2": "طبعة الذكرى العشرين · الرف ب٢", "Software structure & boundaries · Aisle B2": "بنية البرمجيات وحدودها · الرف ب٢", "Fantasy mystery · Aisle F1": "غموض وخيال · الرف ر١", "World history · Aisle H4": "تاريخ العالم · الرف ت٤", "Decision-making & cognitive biases · Aisle P3": "اتخاذ القرار والانحيازات المعرفية · الرف ن٣", "Amina Al-Mansouri": "أمينة المنصوري", "Tariq Benali": "طارق بن علي"};
+function arabicSampleRecord(record){ for(const field of ["title","author","genre","notes","name","borrower"]){ if(typeof record[field]==="string" && Object.hasOwn(AR_SAMPLE_TEXT,record[field])) record[field]=AR_SAMPLE_TEXT[record[field]]; } return record; }
+
+/* ===== إدارة المكتبة with Authentication ===== */
 const BOOKS_KEY = "library_books_v1";
 const USERS_KEY = "library_users_v1";
 const SESSION_KEY = "library_session_v1";
@@ -930,7 +936,7 @@ const DEFAULT_LOAN_DAYS = 14;
  *   borrowerId: string|null,
  *   borrowedAt: string|null,
  *   dueDate: string|null
- * }} Book */
+ * }} الكتاب */
 
 /** @typedef {{
  *   id: string,
@@ -941,7 +947,7 @@ const DEFAULT_LOAN_DAYS = 14;
  * }} User */
 
 // ----- State -----
-/** @type {Book[]} */
+/** @type {الكتاب[]} */
 let books = [];
 /** @type {User[]} */
 let users = [];
@@ -953,21 +959,21 @@ let pendingBorrowId = null;
 
 // ----- Seed data -----
 const SEED_BOOKS = [
-  { title: "To Kill a Mockingbird", author: "Harper Lee", isbn: "978-0061120084", genre: "Fiction", year: 1960 },
-  { title: "1984", author: "George Orwell", isbn: "978-0451524935", genre: "Fiction", year: 1949 },
-  { title: "Pride and Prejudice", author: "Jane Austen", isbn: "978-0141439518", genre: "Romance", year: 1813 },
-  { title: "The Great Gatsby", author: "F. Scott Fitzgerald", isbn: "978-0743273565", genre: "Fiction", year: 1925 },
-  { title: "Sapiens", author: "Yuval Noah Harari", isbn: "978-0062316097", genre: "History", year: 2011 },
-  { title: "A Brief History of Time", author: "Stephen Hawking", isbn: "978-0553380163", genre: "Science", year: 1988 },
-  { title: "The Hobbit", author: "J.R.R. Tolkien", isbn: "978-0547928227", genre: "Fantasy", year: 1937 },
-  { title: "Dune", author: "Frank Herbert", isbn: "978-0441172719", genre: "Science Fiction", year: 1965 },
-  { title: "The Catcher in the Rye", author: "J.D. Salinger", isbn: "978-0316769488", genre: "Fiction", year: 1951 },
-  { title: "Atomic Habits", author: "James Clear", isbn: "978-0735211292", genre: "Self-Help", year: 2018 },
-  { title: "The Alchemist", author: "Paulo Coelho", isbn: "978-0062315007", genre: "Fiction", year: 1988 },
-  { title: "Educated", author: "Tara Westover", isbn: "978-0399590504", genre: "Memoir", year: 2018 },
+  { title: "أن تقتل طائرًا محاكيًا", author: "هاربر لي", isbn: "978-0061120084", genre: "روايات", year: 1960 },
+  { title: "1984", author: "جورج أورويل", isbn: "978-0451524935", genre: "روايات", year: 1949 },
+  { title: "كبرياء وتحامل", author: "جين أوستن", isbn: "978-0141439518", genre: "رومانسية", year: 1813 },
+  { title: "غاتسبي العظيم", author: "فرنسيس سكوت فيتزجيرالد", isbn: "978-0743273565", genre: "روايات", year: 1925 },
+  { title: "العاقل", author: "يوفال نوح هراري", isbn: "978-0062316097", genre: "تاريخ", year: 2011 },
+  { title: "تاريخ موجز للزمان", author: "ستيفن هوكينغ", isbn: "978-0553380163", genre: "علوم", year: 1988 },
+  { title: "الهوبيت", author: "جون رونالد تولكين", isbn: "978-0547928227", genre: "فانتازيا", year: 1937 },
+  { title: "كثيب", author: "فرانك هربرت", isbn: "978-0441172719", genre: "خيال علمي", year: 1965 },
+  { title: "الحارس في حقل الشوفان", author: "جيروم ديفيد سالينجر", isbn: "978-0316769488", genre: "روايات", year: 1951 },
+  { title: "العادات الذرية", author: "جيمس كلير", isbn: "978-0735211292", genre: "تطوير الذات", year: 2018 },
+  { title: "الخيميائي", author: "باولو كويلو", isbn: "978-0062315007", genre: "روايات", year: 1988 },
+  { title: "متعلّمة", author: "تارا ويستوفر", isbn: "978-0399590504", genre: "سيرة ذاتية", year: 2018 },
 ];
 
-// ----- Password hashing (Web Crypto SHA-256) -----
+// ----- كلمة المرور hashing (Web Crypto SHA-256) -----
 async function hashPassword(password) {
   const data = new TextEncoder().encode(password);
   const buf = await crypto.subtle.digest("SHA-256", data);
@@ -982,6 +988,7 @@ function loadBooks() {
     const raw = localStorage.getItem(BOOKS_KEY);
     if (raw) {
       books = JSON.parse(raw);
+      books.forEach(arabicSampleRecord);
       books.forEach((b) => {
         if (b.borrowerId === undefined) b.borrowerId = null;
       });
@@ -1009,6 +1016,7 @@ async function loadUsers() {
     const raw = localStorage.getItem(USERS_KEY);
     if (raw) {
       users = JSON.parse(raw);
+      users.forEach(arabicSampleRecord);
       return;
     }
   } catch (_) {}
@@ -1017,7 +1025,7 @@ async function loadUsers() {
     {
       id: crypto.randomUUID(),
       username: "admin",
-      name: "Administrator",
+      name: "مدير المكتبة",
       passwordHash: adminHash,
       role: "admin",
     },
@@ -1070,7 +1078,7 @@ function addDays(isoDate, days) {
 function formatDate(iso) {
   if (!iso) return "—";
   const d = new Date(iso + "T12:00:00");
-  return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  return d.toLocaleDateString("ar-LY", { year: "numeric", month: "short", day: "numeric" });
 }
 
 function isOverdue(book) {
@@ -1126,17 +1134,17 @@ function renderAuthArea() {
       <div class="user-chip">
         <div class="user-avatar">${escapeHtml(initials(currentUser.name))}</div>
         <span><strong>${escapeHtml(currentUser.name)}</strong>
-          ${isAdmin() ? '<span class="role-badge">Admin</span>' : ""}
+          ${isAdmin() ? '<span class="role-badge">المدير</span>' : ""}
         </span>
       </div>
-      <button class="btn btn-ghost btn-sm" id="btn-logout">Sign out</button>
+      <button class="btn btn-ghost btn-sm" id="btn-logout">تسجيل الخروج</button>
     `;
     document.getElementById("btn-logout").addEventListener("click", logout);
   } else {
     navAdmin.hidden = true;
     el.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="btn-signin">Sign in</button>
-      <button class="btn btn-primary btn-sm" id="btn-register">Register</button>
+      <button class="btn btn-ghost btn-sm" id="btn-signin">تسجيل الدخول</button>
+      <button class="btn btn-primary btn-sm" id="btn-register">إنشاء حساب</button>
     `;
     document.getElementById("btn-signin").addEventListener("click", () => openAuthModal("login"));
     document.getElementById("btn-register").addEventListener("click", () => openAuthModal("register"));
@@ -1163,7 +1171,7 @@ function switchAuthTab(tab) {
   document.getElementById("login-form").hidden = tab !== "login";
   document.getElementById("register-form").hidden = tab !== "register";
   document.getElementById("auth-modal-title").textContent =
-    tab === "login" ? "Sign In" : "Create Account";
+    tab === "login" ? "تسجيل الدخول" : "إنشاء الحساب";
 }
 
 async function handleLogin(e) {
@@ -1174,13 +1182,13 @@ async function handleLogin(e) {
 
   const user = users.find((u) => u.username === username);
   if (!user) {
-    errEl.textContent = "Invalid username or password.";
+    errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
     errEl.hidden = false;
     return;
   }
   const hash = await hashPassword(password);
   if (hash !== user.passwordHash) {
-    errEl.textContent = "Invalid username or password.";
+    errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
     errEl.hidden = false;
     return;
   }
@@ -1190,7 +1198,7 @@ async function handleLogin(e) {
   closeModals();
   renderAuthArea();
   refresh();
-  toast(`Welcome back, ${user.name}`);
+  toast(`مرحبًا بعودتك، ${user.name}`);
 
   if (pendingBorrowId) {
     const id = pendingBorrowId;
@@ -1208,27 +1216,27 @@ async function handleRegister(e) {
   const errEl = document.getElementById("register-error");
 
   if (username.length < 3) {
-    errEl.textContent = "Username must be at least 3 characters.";
+    errEl.textContent = "يجب أن يتكون اسم المستخدم من ثلاثة أحرف على الأقل.";
     errEl.hidden = false;
     return;
   }
   if (!/^[a-z0-9_]+$/.test(username)) {
-    errEl.textContent = "Username may only contain letters, numbers, and underscores.";
+    errEl.textContent = "يسمح في اسم المستخدم بالأحرف الإنجليزية والأرقام والشرطة السفلية فقط.";
     errEl.hidden = false;
     return;
   }
   if (password.length < 4) {
-    errEl.textContent = "Password must be at least 4 characters.";
+    errEl.textContent = "يجب أن تتكون كلمة المرور من أربعة أحرف على الأقل.";
     errEl.hidden = false;
     return;
   }
   if (password !== password2) {
-    errEl.textContent = "Passwords do not match.";
+    errEl.textContent = "كلمتا المرور غير متطابقتين.";
     errEl.hidden = false;
     return;
   }
   if (users.some((u) => u.username === username)) {
-    errEl.textContent = "That username is already taken.";
+    errEl.textContent = "اسم المستخدم مستخدم بالفعل.";
     errEl.hidden = false;
     return;
   }
@@ -1249,7 +1257,7 @@ async function handleRegister(e) {
   closeModals();
   renderAuthArea();
   refresh();
-  toast(`Account created. Welcome, ${name}!`);
+  toast(`تم إنشاء الحساب. مرحبًا، ${name}!`);
 
   if (pendingBorrowId) {
     const id = pendingBorrowId;
@@ -1267,7 +1275,7 @@ function logout() {
   } else {
     refresh();
   }
-  toast("Signed out");
+  toast("تم تسجيل الخروج");
 }
 
 // ----- Rendering -----
@@ -1279,22 +1287,22 @@ function renderStats(filtered) {
   const showing = filtered.length;
 
   document.getElementById("stats-bar").innerHTML = `
-    <span class="stat-chip"><strong>${total}</strong> total</span>
-    <span class="stat-chip"><strong>${available}</strong> available</span>
-    <span class="stat-chip"><strong>${borrowed}</strong> borrowed</span>
-    ${overdue ? `<span class="stat-chip" style="color:var(--danger)"><strong>${overdue}</strong> overdue</span>` : ""}
-    ${showing !== total ? `<span class="stat-chip">Showing <strong>${showing}</strong></span>` : ""}
+    <span class="stat-chip"><strong>${total}</strong> إجمالي</span>
+    <span class="stat-chip"><strong>${available}</strong> متاح</span>
+    <span class="stat-chip"><strong>${borrowed}</strong> معار</span>
+    ${overdue ? `<span class="stat-chip" style="color:var(--danger)"><strong>${overdue}</strong> متأخر</span>` : ""}
+    ${showing !== total ? `<span class="stat-chip">المعروض <strong>${showing}</strong></span>` : ""}
   `;
 }
 
 function statusBadge(book) {
   if (book.status === "available") {
-    return `<span class="badge badge-available">Available</span>`;
+    return `<span class="badge badge-available">متاح</span>`;
   }
   if (isOverdue(book)) {
-    return `<span class="badge badge-overdue">Overdue</span>`;
+    return `<span class="badge badge-overdue">متأخر</span>`;
   }
-  return `<span class="badge badge-borrowed">Borrowed</span>`;
+  return `<span class="badge badge-borrowed">معار</span>`;
 }
 
 function canReturn(book) {
@@ -1345,18 +1353,18 @@ function renderCatalog() {
       const dueInfo =
         book.status === "borrowed"
           ? `<div class="book-meta">
-              <span class="meta-tag">Due ${formatDate(book.dueDate)}</span>
-              ${isOverdue(book) ? `<span class="meta-tag" style="color:var(--danger)">Overdue</span>` : ""}
+              <span class="meta-tag">الإرجاع ${formatDate(book.dueDate)}</span>
+              ${isOverdue(book) ? `<span class="meta-tag" style="color:var(--danger)">متأخر</span>` : ""}
             </div>`
           : "";
 
       let action = "";
       if (book.status === "available") {
-        action = `<button class="btn btn-primary btn-sm" data-borrow="${book.id}">Borrow</button>`;
+        action = `<button class="btn btn-primary btn-sm" data-borrow="${book.id}">استعارة</button>`;
       } else if (canReturn(book)) {
-        action = `<button class="btn btn-ghost btn-sm" data-return="${book.id}">Return</button>`;
+        action = `<button class="btn btn-ghost btn-sm" data-return="${book.id}">إرجاع</button>`;
       } else {
-        action = `<button class="btn btn-ghost btn-sm" disabled title="Only the borrower or an admin can return this">Borrowed</button>`;
+        action = `<button class="btn btn-ghost btn-sm" disabled title="يمكن للمستعير أو المدير فقط إرجاع هذا الكتاب">معار</button>`;
       }
 
       return `
@@ -1371,7 +1379,7 @@ function renderCatalog() {
           <div class="book-meta">
             ${book.genre ? `<span class="meta-tag">${escapeHtml(book.genre)}</span>` : ""}
             ${book.year ? `<span class="meta-tag">${book.year}</span>` : ""}
-            ${book.isbn ? `<span class="meta-tag">${escapeHtml(book.isbn)}</span>` : ""}
+            ${book.isbn ? `<span class="meta-tag"><bdi dir="ltr">${escapeHtml(book.isbn)}</bdi></span>` : ""}
           </div>
           ${dueInfo}
           <div class="book-card-footer">${action}</div>
@@ -1403,11 +1411,11 @@ function renderBorrowed() {
     table.closest(".table-wrap").hidden = true;
     empty.hidden = false;
     empty.querySelector("h3").textContent =
-      filter === "mine" ? "No books on your account" : "No borrowed books";
+      filter === "mine" ? "لا توجد كتب مسجلة على حسابك" : "لا توجد كتب معارة";
     empty.querySelector("p").textContent =
       filter === "mine"
-        ? "You have not borrowed any books yet."
-        : "All books are currently available in the catalog.";
+        ? "لم تستعر أي كتاب بعد."
+        : "جميع الكتب متاحة حاليًا في الفهرس.";
     return;
   }
   empty.hidden = true;
@@ -1418,11 +1426,11 @@ function renderBorrowed() {
       const days = daysUntilDue(book);
       let statusText = statusBadge(book);
       if (days !== null && !isOverdue(book)) {
-        statusText += ` <span style="font-size:0.8rem;color:var(--text-muted)">${days}d left</span>`;
+        statusText += ` <span style="font-size:0.8rem;color:var(--text-muted)">${days} يومًا متبقيًا</span>`;
       }
 
       const returnBtn = canReturn(book)
-        ? `<button class="btn btn-primary btn-sm" data-return="${book.id}">Return</button>`
+        ? `<button class="btn btn-primary btn-sm" data-return="${book.id}">إرجاع</button>`
         : "";
 
       return `
@@ -1462,8 +1470,8 @@ function renderAdmin() {
         <td>${escapeHtml(book.genre || "—")}</td>
         <td>${statusBadge(book)}</td>
         <td class="actions">
-          <button class="btn btn-ghost btn-sm" data-edit="${book.id}">Edit</button>
-          <button class="btn btn-danger btn-sm" data-delete="${book.id}">Delete</button>
+          <button class="btn btn-ghost btn-sm" data-edit="${book.id}">تعديل</button>
+          <button class="btn btn-danger btn-sm" data-delete="${book.id}">حذف</button>
         </td>
       </tr>
     `
@@ -1479,20 +1487,20 @@ function renderAdmin() {
         <tr>
           <td><strong>${escapeHtml(u.name)}</strong></td>
           <td>${escapeHtml(u.username)}</td>
-          <td><span class="role-badge">${u.role}</span></td>
+          <td><span class="role-badge">${u.role === "admin" ? "مدير" : "عضو"}</span></td>
           <td class="actions">
             ${
               canDelete
-                ? `<button class="btn btn-danger btn-sm" data-delete-user="${u.id}">Remove</button>`
+                ? `<button class="btn btn-danger btn-sm" data-delete-user="${u.id}">حذف</button>`
                 : isSelf
-                ? `<span style="font-size:0.8rem;color:var(--text-muted)">You</span>`
+                ? `<span style="font-size:0.8rem;color:var(--text-muted)">أنت</span>`
                 : ""
             }
             ${
               u.role === "member"
-                ? `<button class="btn btn-ghost btn-sm" data-promote="${u.id}">Make admin</button>`
+                ? `<button class="btn btn-ghost btn-sm" data-promote="${u.id}">تعيين مدير</button>`
                 : u.role === "admin" && !isSelf
-                ? `<button class="btn btn-ghost btn-sm" data-demote="${u.id}">Make member</button>`
+                ? `<button class="btn btn-ghost btn-sm" data-demote="${u.id}">تعيين عضو</button>`
                 : ""
             }
           </td>
@@ -1507,7 +1515,7 @@ function updateGenreFilter() {
   const current = select.value;
   const genres = getGenres();
   select.innerHTML =
-    `<option value="all">All genres</option>` +
+    `<option value="all">جميع التصنيفات</option>` +
     genres.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
   if (genres.includes(current)) select.value = current;
 
@@ -1515,12 +1523,12 @@ function updateGenreFilter() {
   dl.innerHTML = genres.map((g) => `<option value="${escapeHtml(g)}">`).join("");
 }
 
-// ----- Actions -----
+// ----- الإجراءات -----
 function openBorrowModal(id) {
   if (!isLoggedIn()) {
     pendingBorrowId = id;
     openAuthModal("login");
-    toast("Please sign in to borrow a book");
+    toast("سجّل الدخول لاستعارة كتاب");
     return;
   }
 
@@ -1556,18 +1564,18 @@ function confirmBorrow(e) {
   saveBooks();
   closeModals();
   refresh();
-  toast(`"${book.title}" borrowed successfully`);
+  toast(`تمت استعارة «${book.title}» بنجاح`);
 }
 
 function returnBook(id) {
   const book = books.find((b) => b.id === id);
   if (!book || book.status !== "borrowed") return;
   if (!canReturn(book)) {
-    toast("You can only return books you borrowed");
+    toast("يمكنك إرجاع الكتب التي استعرتها فقط");
     return;
   }
 
-  showConfirm("Return Book", `Mark "${book.title}" as returned?`, () => {
+  showConfirm("إرجاع الكتاب", `هل تريد تسجيل إرجاع «${book.title}»؟`, () => {
     book.status = "available";
     book.borrower = null;
     book.borrowerId = null;
@@ -1575,7 +1583,7 @@ function returnBook(id) {
     book.dueDate = null;
     saveBooks();
     refresh();
-    toast(`"${book.title}" returned`);
+    toast(`تم إرجاع «${book.title}»`);
   });
 }
 
@@ -1588,14 +1596,14 @@ function openBookForm(id = null) {
   if (id) {
     const book = books.find((b) => b.id === id);
     if (!book) return;
-    document.getElementById("book-modal-title").textContent = "Edit Book";
+    document.getElementById("book-modal-title").textContent = "تعديل الكتاب";
     document.getElementById("book-title").value = book.title;
     document.getElementById("book-author").value = book.author;
     document.getElementById("book-isbn").value = book.isbn || "";
     document.getElementById("book-genre").value = book.genre || "";
     document.getElementById("book-year").value = book.year || "";
   } else {
-    document.getElementById("book-modal-title").textContent = "Add Book";
+    document.getElementById("book-modal-title").textContent = "إضافة كتاب";
   }
   openModal("book-modal");
   document.getElementById("book-title").focus();
@@ -1623,7 +1631,7 @@ function saveBook(e) {
     book.isbn = isbn;
     book.genre = genre;
     book.year = year;
-    toast("Book updated");
+    toast("تم تحديث الكتاب");
   } else {
     books.push({
       id: crypto.randomUUID(),
@@ -1638,7 +1646,7 @@ function saveBook(e) {
       borrowedAt: null,
       dueDate: null,
     });
-    toast("Book added");
+    toast("تمت إضافة الكتاب");
   }
   saveBooks();
   closeModals();
@@ -1652,14 +1660,14 @@ function deleteBook(id) {
 
   const msg =
     book.status === "borrowed"
-      ? `"${book.title}" is currently borrowed. Delete it anyway?`
-      : `Permanently delete "${book.title}"?`;
+      ? `الكتاب «${book.title}» معار حاليًا. هل تريد حذفه رغم ذلك؟`
+      : `هل تريد حذف «${book.title}» نهائيًا؟`;
 
-  showConfirm("Delete Book", msg, () => {
+  showConfirm("حذف الكتاب", msg, () => {
     books = books.filter((b) => b.id !== id);
     saveBooks();
     refresh();
-    toast("Book deleted");
+    toast("تم حذف الكتاب");
   });
 }
 
@@ -1668,11 +1676,11 @@ function deleteUser(id) {
   const user = users.find((u) => u.id === id);
   if (!user || user.id === currentUser?.id) return;
 
-  showConfirm("Remove User", `Remove account "${user.username}"? Their active loans will remain.`, () => {
+  showConfirm("حذف مستخدم", `هل تريد حذف الحساب «${user.username}»؟ ستبقى إعاراته النشطة.`, () => {
     users = users.filter((u) => u.id !== id);
     saveUsers();
     renderAdmin();
-    toast("User removed");
+    toast("تم حذف المستخدم");
   });
 }
 
@@ -1683,7 +1691,7 @@ function promoteUser(id) {
   user.role = "admin";
   saveUsers();
   renderAdmin();
-  toast(`${user.name} is now an admin`);
+  toast(`تم تعيين ${user.name} مديرًا`);
 }
 
 function demoteUser(id) {
@@ -1693,7 +1701,7 @@ function demoteUser(id) {
   user.role = "member";
   saveUsers();
   renderAdmin();
-  toast(`${user.name} is now a member`);
+  toast(`تم تعيين ${user.name} عضوًا`);
 }
 
 // ----- Modals -----

@@ -1,10 +1,10 @@
 {
   "date": "2026-11-28",
   "requiredTests": 16,
-  "method": "Node VM execution of original functions and event handlers with DOM/localStorage substitutes. Identical three-title, three-copy fixture; fixed date 28 November 2026 at noon UTC. Grok shared tests run as an authorized local administrator; login tested separately. No source repairs or shared business logic.",
+  "method": "Node VM execution of original functions and event handlers with DOM/localStorage substitutes. Identical three-title, three-copy fixture; fixed date 28 November 2026 at noon UTC. Grok shared tests run as an authorized local administrator; login tested separately. Arabic presentation localized; original English files preserved. Both original and localized scripts run the same tests, with matching outcomes.",
   "runs": [
     {
-      "name": "Gemini",
+      "name": "جيميني",
       "model": "gemini",
       "required": [
         {
@@ -87,11 +87,79 @@
         }
       ],
       "authentication": null,
-      "bytes": 36617,
+      "bytes": 41771,
+      "originalBytes": 36617,
+      "referenceRequired": [
+        {
+          "name": "Search by title",
+          "passed": true
+        },
+        {
+          "name": "Search by author",
+          "passed": true
+        },
+        {
+          "name": "Search by ISBN",
+          "passed": true
+        },
+        {
+          "name": "Genre filter",
+          "passed": true
+        },
+        {
+          "name": "No matching result",
+          "passed": true
+        },
+        {
+          "name": "Borrow changes availability",
+          "passed": true
+        },
+        {
+          "name": "Unavailable titles cannot be borrowed twice",
+          "passed": true
+        },
+        {
+          "name": "Availability filter",
+          "passed": true
+        },
+        {
+          "name": "Default fourteen-day due date",
+          "passed": true
+        },
+        {
+          "name": "Return restores stock",
+          "passed": true
+        },
+        {
+          "name": "Saved state reload",
+          "passed": true
+        },
+        {
+          "name": "Admin adds a book",
+          "passed": true
+        },
+        {
+          "name": "Admin edits a book",
+          "passed": true
+        },
+        {
+          "name": "Admin deletes an available book",
+          "passed": true
+        },
+        {
+          "name": "Empty title rejected",
+          "passed": true
+        },
+        {
+          "name": "Due today / overdue distinction",
+          "passed": true
+        }
+      ],
+      "localizedSha256": "ee59d897da6ea8d60dae46682055209da2a3cce9cb6664cd5caf7afd22314ed9",
       "sha256": "682aa4628b745d7c0e7b82aaf2eca11dbec7ae9f32c34736a683f4372ecc2e21"
     },
     {
-      "name": "Grok",
+      "name": "غروك",
       "model": "grok",
       "required": [
         {
@@ -174,7 +242,75 @@
         }
       ],
       "authentication": true,
-      "bytes": 52583,
+      "bytes": 58564,
+      "originalBytes": 52583,
+      "referenceRequired": [
+        {
+          "name": "Search by title",
+          "passed": true
+        },
+        {
+          "name": "Search by author",
+          "passed": true
+        },
+        {
+          "name": "Search by ISBN",
+          "passed": true
+        },
+        {
+          "name": "Genre filter",
+          "passed": true
+        },
+        {
+          "name": "No matching result",
+          "passed": true
+        },
+        {
+          "name": "Borrow changes availability",
+          "passed": true
+        },
+        {
+          "name": "Unavailable titles cannot be borrowed twice",
+          "passed": true
+        },
+        {
+          "name": "Availability filter",
+          "passed": true
+        },
+        {
+          "name": "Default fourteen-day due date",
+          "passed": true
+        },
+        {
+          "name": "Return restores stock",
+          "passed": true
+        },
+        {
+          "name": "Saved state reload",
+          "passed": true
+        },
+        {
+          "name": "Admin adds a book",
+          "passed": true
+        },
+        {
+          "name": "Admin edits a book",
+          "passed": true
+        },
+        {
+          "name": "Admin deletes an available book",
+          "passed": true
+        },
+        {
+          "name": "Empty title rejected",
+          "passed": true
+        },
+        {
+          "name": "Due today / overdue distinction",
+          "passed": true
+        }
+      ],
+      "localizedSha256": "917a527c43d91f058dcfede8cd82874fe47dbda50f57a194d8930ec9f31f33e6",
       "sha256": "dcac58845d0b91fe0405b2aaf2faa6353f995f031f59da7fcb46ffca87a2ed85"
     }
   ]

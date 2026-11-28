@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FolioDesk — Library Borrowing & Catalog System</title>
+  <title>مكتبة فوليو — نظام الفهرسة والإعارة</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -488,39 +488,42 @@
     .hidden {
       display: none !important;
     }
-  </style>
+  
+/* Arabic presentation: identifiers and borrowing rules are unchanged. */
+html{direction:rtl}body,input,button,select,textarea,h1,h2,h3{font-family:Tahoma,Arial,sans-serif!important;letter-spacing:normal!important}th,td{text-align:start}.brand,.brand-title{letter-spacing:normal}.search-icon{left:auto;right:.85rem}.search-input{padding-inline-start:2.5rem;padding-inline-end:1rem}input[type="password"],input[autocomplete="username"],input[id*="isbn"]{direction:ltr;text-align:start}.actions{text-align:end}.auth-area{margin-left:0;margin-inline-start:auto}button,input,select,textarea{font-size:max(14px,1em)}.book-meta,.meta-tag{line-height:1.8}
+</style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge">FD</div>
-        <span>FolioDesk Library</span>
+        <div class="brand-badge">ف</div>
+        <span>مكتبة فوليو</span>
       </div>
-      <nav aria-label="Primary sections">
-        <button class="nav-btn active" data-tab="catalog">Catalog & Borrow</button>
-        <button class="nav-btn" data-tab="loans">Active Loans (<span id="nav-loan-count">0</span>)</button>
-        <button class="nav-btn" data-tab="admin">Admin Panel</button>
+      <nav aria-label="أقسام المكتبة">
+        <button class="nav-btn active" data-tab="catalog">الفهرس والاستعارة</button>
+        <button class="nav-btn" data-tab="loans">الإعارات النشطة (<span id="nav-loan-count">0</span>)</button>
+        <button class="nav-btn" data-tab="admin">لوحة الإدارة</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="stats-grid" aria-label="Library summary">
+    <section class="stats-grid" aria-label="ملخص المكتبة">
       <div class="stat-card">
-        <div class="stat-label">Total Titles</div>
+        <div class="stat-label">عناوين الكتب</div>
         <div class="stat-value" id="stat-titles">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Available Copies</div>
+        <div class="stat-label">النسخ المتاحة</div>
         <div class="stat-value" id="stat-available">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Checked Out</div>
+        <div class="stat-label">معار</div>
         <div class="stat-value" id="stat-checked-out">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Overdue Loans</div>
+        <div class="stat-label">الإعارات المتأخرة</div>
         <div class="stat-value" id="stat-overdue">0</div>
       </div>
     </section>
@@ -529,15 +532,15 @@
     <section id="tab-catalog">
       <div class="toolbar">
         <div class="search-wrap">
-          <input id="search-input" type="text" placeholder="Search by title, author, or ISBN..." aria-label="Search books" />
+          <input id="search-input" type="text" placeholder="ابحث بالعنوان أو المؤلف أو الرقم الدولي…" aria-label="البحث عن الكتب" />
         </div>
-        <select id="genre-filter" style="width: auto; min-width: 150px;" aria-label="Filter by genre">
-          <option value="ALL">All Genres</option>
+        <select id="genre-filter" style="width: auto; min-width: 150px;" aria-label="التصفية حسب التصنيف">
+          <option value="ALL">جميع التصنيفات</option>
         </select>
-        <div class="filter-group" role="group" aria-label="Availability filter">
-          <button class="chip-btn active" data-avail="ALL">All</button>
-          <button class="chip-btn" data-avail="AVAILABLE">Available</button>
-          <button class="chip-btn" data-avail="UNAVAILABLE">Out of Stock</button>
+        <div class="filter-group" role="group" aria-label="التصفية حسب التوفر">
+          <button class="chip-btn active" data-avail="ALL">الكل</button>
+          <button class="chip-btn" data-avail="AVAILABLE">متاح</button>
+          <button class="chip-btn" data-avail="UNAVAILABLE">غير متوفر</button>
         </div>
       </div>
       <div id="catalog-list" class="catalog-grid"></div>
@@ -547,19 +550,19 @@
     <section id="tab-loans" class="hidden">
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Borrowed Books & Due Dates</h2>
-          <span style="font-size: 0.85rem; color: var(--text-muted);">Return books here to restore shelf availability</span>
+          <h2 class="panel-title">الكتب المعارة ومواعيد الإرجاع</h2>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">أرجع الكتب من هنا لإتاحتها مجددًا للاستعارة</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Book</th>
-                <th>Borrower</th>
-                <th>Borrowed</th>
-                <th>Due Date</th>
-                <th>Status</th>
-                <th>Action</th>
+                <th>الكتاب</th>
+                <th>المستعير</th>
+                <th>معار</th>
+                <th>تاريخ الإرجاع</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
               </tr>
             </thead>
             <tbody id="loans-tbody"></tbody>
@@ -572,58 +575,58 @@
     <section id="tab-admin" class="hidden">
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title" id="admin-form-title">Add New Book</h2>
-          <button class="btn btn-secondary hidden" id="cancel-edit-btn" type="button">Cancel Edit</button>
+          <h2 class="panel-title" id="admin-form-title">إضافة كتاب جديد</h2>
+          <button class="btn btn-secondary hidden" id="cancel-edit-btn" type="button">إلغاء التعديل</button>
         </div>
         <form id="book-form">
           <input type="hidden" id="edit-book-id" />
           <div class="form-grid">
             <div class="field">
-              <label for="book-title">Title *</label>
-              <input id="book-title" type="text" required placeholder="e.g., Designing Data-Intensive Applications" />
+              <label for="book-title">العنوان *</label>
+              <input id="book-title" type="text" required placeholder="مثال: تصميم تطبيقات البيانات" />
             </div>
             <div class="field">
-              <label for="book-author">Author *</label>
-              <input id="book-author" type="text" required placeholder="e.g., Martin Kleppmann" />
+              <label for="book-author">المؤلف *</label>
+              <input id="book-author" type="text" required placeholder="مثال: مارتن كليبمان" />
             </div>
             <div class="field">
-              <label for="book-genre">Genre *</label>
-              <input id="book-genre" type="text" required placeholder="e.g., Technology" />
+              <label for="book-genre">التصنيف *</label>
+              <input id="book-genre" type="text" required placeholder="مثال: التقنية" />
             </div>
             <div class="field">
-              <label for="book-isbn">ISBN</label>
-              <input id="book-isbn" type="text" placeholder="e.g., 978-1449373320" />
+              <label for="book-isbn">الرقم الدولي للكتاب</label>
+              <input id="book-isbn" type="text" placeholder="مثال: 978-1449373320" />
             </div>
             <div class="field">
-              <label for="book-copies">Total Copies *</label>
+              <label for="book-copies">إجمالي النسخ *</label>
               <input id="book-copies" type="number" min="1" max="500" value="1" required />
             </div>
             <div class="field field-full">
-              <label for="book-notes">Shelf / Summary Notes</label>
-              <textarea id="book-notes" rows="2" placeholder="Optional notes, edition, or shelf location..."></textarea>
+              <label for="book-notes">ملاحظات الرف أو الملخص</label>
+              <textarea id="book-notes" rows="2" placeholder="ملاحظات اختيارية أو رقم الطبعة أو موضع الكتاب…"></textarea>
             </div>
           </div>
           <div class="form-actions">
-            <button class="btn btn-primary" type="submit" id="save-book-btn">Add Book to Catalog</button>
-            <button class="btn btn-secondary" type="button" id="reset-demo-btn">Reset Sample Data</button>
+            <button class="btn btn-primary" type="submit" id="save-book-btn">إضافة الكتاب إلى الفهرس</button>
+            <button class="btn btn-secondary" type="button" id="reset-demo-btn">استعادة البيانات التجريبية</button>
           </div>
         </form>
       </div>
 
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Manage Catalog Inventory</h2>
+          <h2 class="panel-title">إدارة مخزون الكتب</h2>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Title</th>
-                <th>Author</th>
-                <th>Genre</th>
-                <th>ISBN</th>
-                <th>Copies (Avail / Total)</th>
-                <th>Actions</th>
+                <th>العنوان</th>
+                <th>المؤلف</th>
+                <th>التصنيف</th>
+                <th>الرقم الدولي للكتاب</th>
+                <th>النسخ (المتاح / الإجمالي)</th>
+                <th>الإجراءات</th>
               </tr>
             </thead>
             <tbody id="admin-books-tbody"></tbody>
@@ -636,25 +639,25 @@
   <!-- BORROW MODAL -->
   <div class="modal-backdrop" id="borrow-modal" role="dialog" aria-modal="true" aria-labelledby="borrow-modal-title">
     <div class="modal">
-      <h3 id="borrow-modal-title">Borrow Book</h3>
+      <h3 id="borrow-modal-title">استعارة كتاب</h3>
       <p id="borrow-modal-subtitle"></p>
       <form id="borrow-form" class="modal-stack">
         <input type="hidden" id="borrow-book-id" />
         <div class="field">
-          <label for="borrower-name">Borrower Name *</label>
-          <input id="borrower-name" type="text" required placeholder="Full name or member ID" />
+          <label for="borrower-name">اسم المستعير *</label>
+          <input id="borrower-name" type="text" required placeholder="الاسم الكامل أو رقم العضوية" />
         </div>
         <div class="field">
-          <label for="borrow-days">Loan Period (Days)</label>
+          <label for="borrow-days">مدة الإعارة (بالأيام)</label>
           <input id="borrow-days" type="number" min="1" max="90" value="14" required />
         </div>
         <div class="field">
-          <label for="borrow-due-date">Calculated Due Date</label>
+          <label for="borrow-due-date">تاريخ الإرجاع المحدد</label>
           <input id="borrow-due-date" type="date" required />
         </div>
         <div class="form-actions" style="justify-content: flex-end; margin-top: 6px;">
-          <button class="btn btn-secondary" type="button" id="close-borrow-modal">Cancel</button>
-          <button class="btn btn-primary" type="submit">Confirm Loan</button>
+          <button class="btn btn-secondary" type="button" id="close-borrow-modal">إلغاء</button>
+          <button class="btn btn-primary" type="submit">تأكيد الإعارة</button>
         </div>
       </form>
     </div>
@@ -663,68 +666,71 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+const AR_SAMPLE_TEXT = {"To Kill a Mockingbird": "أن تقتل طائرًا محاكيًا", "Harper Lee": "هاربر لي", "George Orwell": "جورج أورويل", "Pride and Prejudice": "كبرياء وتحامل", "Jane Austen": "جين أوستن", "The Great Gatsby": "غاتسبي العظيم", "F. Scott Fitzgerald": "فرنسيس سكوت فيتزجيرالد", "Sapiens": "العاقل", "Yuval Noah Harari": "يوفال نوح هراري", "A Brief History of Time": "تاريخ موجز للزمان", "Stephen Hawking": "ستيفن هوكينغ", "The Hobbit": "الهوبيت", "J.R.R. Tolkien": "جون رونالد تولكين", "Dune": "كثيب", "Frank Herbert": "فرانك هربرت", "The Catcher in the Rye": "الحارس في حقل الشوفان", "J.D. Salinger": "جيروم ديفيد سالينجر", "Atomic Habits": "العادات الذرية", "James Clear": "جيمس كلير", "The Alchemist": "الخيميائي", "Paulo Coelho": "باولو كويلو", "Educated": "متعلّمة", "Tara Westover": "تارا ويستوفر", "The Pragmatic Programmer": "المبرمج العملي", "David Thomas & Andrew Hunt": "ديفيد توماس وأندرو هانت", "Clean Architecture": "البنية النظيفة", "Robert C. Martin": "روبرت سي مارتن", "Piranesi": "بيرانيزي", "Susanna Clarke": "سوزانا كلارك", "The Silk Roads": "طرق الحرير", "Peter Frankopan": "بيتر فرانكوبان", "Thinking, Fast and Slow": "التفكير، بسرعة وببطء", "Daniel Kahneman": "دانيال كانيمان", "Fiction": "روايات", "Science Fiction": "خيال علمي", "Romance": "رومانسية", "History": "تاريخ", "Science": "علوم", "Fantasy": "فانتازيا", "Self-Help": "تطوير الذات", "Memoir": "سيرة ذاتية", "Technology": "تقنية", "Psychology": "علم النفس", "Administrator": "مدير المكتبة", "20th Anniversary Edition · Aisle B2": "طبعة الذكرى العشرين · الرف ب٢", "Software structure & boundaries · Aisle B2": "بنية البرمجيات وحدودها · الرف ب٢", "Fantasy mystery · Aisle F1": "غموض وخيال · الرف ر١", "World history · Aisle H4": "تاريخ العالم · الرف ت٤", "Decision-making & cognitive biases · Aisle P3": "اتخاذ القرار والانحيازات المعرفية · الرف ن٣", "Amina Al-Mansouri": "أمينة المنصوري", "Tariq Benali": "طارق بن علي"};
+function arabicSampleRecord(record){ for(const field of ["title","author","genre","notes","name","borrower"]){ if(typeof record[field]==="string" && Object.hasOwn(AR_SAMPLE_TEXT,record[field])) record[field]=AR_SAMPLE_TEXT[record[field]]; } return record; }
+
     const STORAGE_KEY = "foliodesk_library_v1";
 
     const DEFAULT_DATA = {
       books: [
         {
           id: "b-1",
-          title: "The Pragmatic Programmer",
-          author: "David Thomas & Andrew Hunt",
-          genre: "Technology",
+          title: "المبرمج العملي",
+          author: "ديفيد توماس وأندرو هانت",
+          genre: "تقنية",
           isbn: "978-0135957059",
           totalCopies: 3,
-          notes: "20th Anniversary Edition · Aisle B2"
+          notes: "طبعة الذكرى العشرين · الرف ب٢"
         },
         {
           id: "b-2",
-          title: "Clean Architecture",
-          author: "Robert C. Martin",
-          genre: "Technology",
+          title: "البنية النظيفة",
+          author: "روبرت سي مارتن",
+          genre: "تقنية",
           isbn: "978-0134494166",
           totalCopies: 2,
-          notes: "Software structure & boundaries · Aisle B2"
+          notes: "بنية البرمجيات وحدودها · الرف ب٢"
         },
         {
           id: "b-3",
-          title: "Piranesi",
-          author: "Susanna Clarke",
-          genre: "Fiction",
+          title: "بيرانيزي",
+          author: "سوزانا كلارك",
+          genre: "روايات",
           isbn: "978-1635575637",
           totalCopies: 2,
-          notes: "Fantasy mystery · Aisle F1"
+          notes: "غموض وخيال · الرف ر١"
         },
         {
           id: "b-4",
-          title: "The Silk Roads",
-          author: "Peter Frankopan",
-          genre: "History",
+          title: "طرق الحرير",
+          author: "بيتر فرانكوبان",
+          genre: "تاريخ",
           isbn: "978-1101912379",
           totalCopies: 1,
-          notes: "World history · Aisle H4"
+          notes: "تاريخ العالم · الرف ت٤"
         },
         {
           id: "b-5",
-          title: "Thinking, Fast and Slow",
-          author: "Daniel Kahneman",
-          genre: "Psychology",
+          title: "التفكير، بسرعة وببطء",
+          author: "دانيال كانيمان",
+          genre: "علم النفس",
           isbn: "978-0374533557",
           totalCopies: 2,
-          notes: "Decision-making & cognitive biases · Aisle P3"
+          notes: "اتخاذ القرار والانحيازات المعرفية · الرف ن٣"
         }
       ],
       loans: [
         {
           id: "l-1",
           bookId: "b-1",
-          borrower: "Amina Al-Mansouri",
+          borrower: "أمينة المنصوري",
           borrowedAt: daysOffsetISO(-18),
           dueDate: daysOffsetISO(-4)
         },
         {
           id: "l-2",
           bookId: "b-3",
-          borrower: "Tariq Benali",
+          borrower: "طارق بن علي",
           borrowedAt: daysOffsetISO(-3),
           dueDate: daysOffsetISO(11)
         }
@@ -750,6 +756,8 @@
         if (!Array.isArray(parsed.books) || !Array.isArray(parsed.loans)) {
           return structuredClone(DEFAULT_DATA);
         }
+        parsed.books.forEach(arabicSampleRecord);
+        parsed.loans.forEach(arabicSampleRecord);
         return parsed;
       } catch {
         return structuredClone(DEFAULT_DATA);
@@ -817,7 +825,7 @@
       const select = document.getElementById("genre-filter");
       const current = select.value;
       const genres = [...new Set(state.books.map((b) => b.genre.trim()).filter(Boolean))].sort();
-      select.innerHTML = `<option value="ALL">All Genres</option>` +
+      select.innerHTML = `<option value="ALL">جميع التصنيفات</option>` +
         genres.map((g) => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join("");
       if (genres.includes(current)) {
         select.value = current;
@@ -844,7 +852,7 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No matching books found. Try clearing your search or filters.</div>`;
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد كتب مطابقة. جرّب مسح البحث أو عوامل التصفية.</div>`;
         return;
       }
 
@@ -852,7 +860,7 @@
         .map((book) => {
           const avail = availableCopies(book);
           const pillClass = avail > 0 ? "pill-ok" : "pill-danger";
-          const pillText = avail > 0 ? `${avail} of ${book.totalCopies} Available` : "Checked Out";
+          const pillText = avail > 0 ? `${avail} من ${book.totalCopies} متاحة` : "معار";
           return `
             <article class="book-card">
               <div>
@@ -861,13 +869,13 @@
                   <span class="pill ${pillClass}">${pillText}</span>
                 </div>
                 <h3 class="book-title">${escapeHTML(book.title)}</h3>
-                <div class="book-author">by ${escapeHTML(book.author)}</div>
+                <div class="book-author">بقلم ${escapeHTML(book.author)}</div>
                 ${book.notes ? `<p class="book-notes">${escapeHTML(book.notes)}</p>` : ""}
               </div>
               <div>
                 <div class="book-meta">
-                  <span>ISBN: ${escapeHTML(book.isbn || "—")}</span>
-                  <span>Total: ${book.totalCopies}</span>
+                  <span>الرقم الدولي للكتاب: <bdi dir="ltr">${escapeHTML(book.isbn || "—")}</bdi></span>
+                  <span>الإجمالي: ${book.totalCopies}</span>
                 </div>
                 <div style="margin-top: 12px;">
                   <button
@@ -876,7 +884,7 @@
                     ${avail === 0 ? "disabled" : ""}
                     data-borrow-id="${escapeHTML(book.id)}"
                   >
-                    ${avail > 0 ? "Borrow Book" : "No Copies Available"}
+                    ${avail > 0 ? "استعارة كتاب" : "لا توجد نسخ متاحة"}
                   </button>
                 </div>
               </div>
@@ -889,7 +897,7 @@
     function renderLoans() {
       const tbody = document.getElementById("loans-tbody");
       if (!state.loans.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:28px;">No active loans right now.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:28px;">لا توجد إعارات نشطة حاليًا.</td></tr>`;
         return;
       }
 
@@ -897,15 +905,15 @@
       tbody.innerHTML = sorted
         .map((loan) => {
           const book = state.books.find((b) => b.id === loan.bookId);
-          const title = book ? book.title : "(Removed Title)";
+          const title = book ? book.title : "(Removed العنوان)";
           const overdue = isOverdue(loan.dueDate);
           const soon = isDueSoon(loan.dueDate);
 
-          let statusPill = `<span class="pill pill-ok">On Time</span>`;
+          let statusPill = `<span class="pill pill-ok">ضمن الموعد</span>`;
           if (overdue) {
-            statusPill = `<span class="pill pill-danger">Overdue</span>`;
+            statusPill = `<span class="pill pill-danger">متأخر</span>`;
           } else if (soon) {
-            statusPill = `<span class="pill pill-warn">Due Soon</span>`;
+            statusPill = `<span class="pill pill-warn">اقترب موعد الإرجاع</span>`;
           }
 
           return `
@@ -916,7 +924,7 @@
               <td><strong>${escapeHTML(loan.dueDate)}</strong></td>
               <td>${statusPill}</td>
               <td>
-                <button class="btn btn-secondary" data-return-id="${escapeHTML(loan.id)}">Return Book</button>
+                <button class="btn btn-secondary" data-return-id="${escapeHTML(loan.id)}">إرجاع الكتاب</button>
               </td>
             </tr>
           `;
@@ -927,7 +935,7 @@
     function renderAdminTable() {
       const tbody = document.getElementById("admin-books-tbody");
       if (!state.books.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">Catalog is empty. Add a book above.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">الفهرس فارغ. أضف كتابًا من النموذج أعلاه.</td></tr>`;
         return;
       }
 
@@ -940,17 +948,17 @@
               <td><strong>${escapeHTML(book.title)}</strong></td>
               <td>${escapeHTML(book.author)}</td>
               <td>${escapeHTML(book.genre)}</td>
-              <td>${escapeHTML(book.isbn || "—")}</td>
+              <td><bdi dir="ltr">${escapeHTML(book.isbn || "—")}</bdi></td>
               <td>${avail} / ${book.totalCopies}</td>
               <td>
                 <div class="row-actions">
-                  <button class="btn btn-secondary" data-edit-id="${escapeHTML(book.id)}">Edit</button>
+                  <button class="btn btn-secondary" data-edit-id="${escapeHTML(book.id)}">تعديل</button>
                   <button
                     class="btn btn-danger"
                     data-delete-id="${escapeHTML(book.id)}"
-                    ${activeCount > 0 ? 'disabled title="Return active loans before deleting"' : ""}
+                    ${activeCount > 0 ? 'disabled title="أرجع النسخ المعارة قبل الحذف"' : ""}
                   >
-                    Delete
+                    حذف
                   </button>
                 </div>
               </td>
@@ -990,7 +998,7 @@
       });
     });
 
-    // Borrow modal logic
+    // استعارة modal logic
     const borrowModal = document.getElementById("borrow-modal");
     const borrowDaysInput = document.getElementById("borrow-days");
     const borrowDueInput = document.getElementById("borrow-due-date");
@@ -1007,9 +1015,9 @@
       if (!book || availableCopies(book) <= 0) return;
 
       document.getElementById("borrow-book-id").value = book.id;
-      document.getElementById("borrow-modal-title").textContent = `Borrow "${book.title}"`;
+      document.getElementById("borrow-modal-title").textContent = `استعارة "${book.title}"`;
       document.getElementById("borrow-modal-subtitle").textContent =
-        `Author: ${book.author} · ${availableCopies(book)} copy(ies) available`;
+        `المؤلف: ${book.author} · النسخ المتاحة: ${availableCopies(book)}`;
       document.getElementById("borrower-name").value = "";
       borrowDaysInput.value = 14;
       syncDueDateFromDays();
@@ -1051,10 +1059,10 @@
       saveState();
       closeBorrowModal();
       renderAll();
-      showToast(`Checked out "${book.title}" to ${borrower}`);
+      showToast(`تمت إعارة «${book.title}» إلى ${borrower}`);
     });
 
-    // Return book
+    // إرجاع book
     document.getElementById("loans-tbody").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-return-id]");
       if (!btn) return;
@@ -1066,10 +1074,10 @@
       state.loans = state.loans.filter((l) => l.id !== loanId);
       saveState();
       renderAll();
-      showToast(`Returned "${book ? book.title : "book"}"`);
+      showToast(`تم إرجاع «${book ? book.title : "الكتاب"}»`);
     });
 
-    // Admin Add / Edit / Delete
+    // المدير Add / تعديل / حذف
     const bookForm = document.getElementById("book-form");
     const editIdInput = document.getElementById("edit-book-id");
     const adminFormTitle = document.getElementById("admin-form-title");
@@ -1080,8 +1088,8 @@
       editIdInput.value = "";
       bookForm.reset();
       document.getElementById("book-copies").value = 1;
-      adminFormTitle.textContent = "Add New Book";
-      saveBookBtn.textContent = "Add Book to Catalog";
+      adminFormTitle.textContent = "إضافة كتاب جديد";
+      saveBookBtn.textContent = "إضافة الكتاب إلى الفهرس";
       cancelEditBtn.classList.add("hidden");
     }
 
@@ -1104,7 +1112,7 @@
         if (!book) return;
         const activeCount = activeLoansForBook(book.id).length;
         if (totalCopies < activeCount) {
-          showToast(`Cannot set copies below ${activeCount} active loan(s).`);
+          showToast(`لا يمكن تقليل عدد النسخ عن ${activeCount} إعارات نشطة.`);
           return;
         }
         book.title = title;
@@ -1116,7 +1124,7 @@
         saveState();
         resetAdminForm();
         renderAll();
-        showToast(`Updated "${title}"`);
+        showToast(`تم تحديث «${title}»`);
       } else {
         state.books.unshift({
           id: "b-" + Date.now(),
@@ -1130,7 +1138,7 @@
         saveState();
         resetAdminForm();
         renderAll();
-        showToast(`Added "${title}" to catalog`);
+        showToast(`تمت إضافة «${title}» إلى الفهرس`);
       }
     });
 
@@ -1146,8 +1154,8 @@
         document.getElementById("book-isbn").value = book.isbn || "";
         document.getElementById("book-copies").value = book.totalCopies;
         document.getElementById("book-notes").value = book.notes || "";
-        adminFormTitle.textContent = `Edit "${book.title}"`;
-        saveBookBtn.textContent = "Save Changes";
+        adminFormTitle.textContent = `تعديل "${book.title}"`;
+        saveBookBtn.textContent = "حفظ التغييرات";
         cancelEditBtn.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
@@ -1157,7 +1165,7 @@
       if (delBtn) {
         const id = delBtn.dataset.deleteId;
         if (activeLoansForBook(id).length > 0) {
-          showToast("Return active loans before deleting this book.");
+          showToast("أرجع النسخ المعارة قبل الحذف this book.");
           return;
         }
         const book = state.books.find((b) => b.id === id);
@@ -1165,7 +1173,7 @@
         saveState();
         if (editIdInput.value === id) resetAdminForm();
         renderAll();
-        showToast(`Removed "${book ? book.title : "book"}"`);
+        showToast(`تم حذف «${book ? book.title : "الكتاب"}»`);
       }
     });
 
@@ -1174,7 +1182,7 @@
       saveState();
       resetAdminForm();
       renderAll();
-      showToast("Sample library data restored");
+      showToast("تمت استعادة البيانات التجريبية");
     });
 
     renderAll();
