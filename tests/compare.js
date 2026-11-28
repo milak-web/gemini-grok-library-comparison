@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 const asOf=Date.UTC(2026,10,28,12);let tick=0;
 class Clock extends Date{constructor(...args){super(...(args.length?args:[asOf]));}static now(){return asOf+tick++;}}
 const fixture=()=>[{id:'t1',title:'Alpha Story',author:'Alice Writer',genre:'Fiction',isbn:'111-ALPHA',year:2020},{id:'t2',title:'Beta Science',author:'Bob Researcher',genre:'Science',isbn:'222-BETA',year:2021},{id:'t3',title:'Gamma History',author:'Cara Historian',genre:'History',isbn:'333-GAMMA',year:2022}];
-async function adapter(model){
- const html=fs.readFileSync(`originals/${model}.html`,'utf8');
+async function adapter(model,variant="arabic"){
+ const html=fs.readFileSync(variant==="original"?`originals/${model}.html`:`dist/${model}/index.html`,'utf8');
  const code=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
  const elements=new Map(),storage=new Map();
  const get=id=>{if(!elements.has(id))elements.set(id,{id,value:'',hidden:false,textContent:'',innerHTML:'',dataset:{},style:{},listeners:{},classList:{add(){},remove(){},toggle(){},contains(){return false;}},addEventListener(type,fn){this.listeners[type]=fn;},focus(){},reset(){},querySelector:()=>get('dummy'),querySelectorAll:()=>[]});return elements.get(id);};
@@ -17,7 +17,7 @@ async function adapter(model){
  await run(code);
  if(model==='grok')run(`refresh=()=>{};renderAuthArea=()=>{};toast=()=>{};showConfirm=(title,message,callback)=>callback();`);
  else run(`renderAll=()=>{};showToast=()=>{};`);
- const common={model,name:model==='gemini'?'Gemini':'Grok',get,run,read,storage,
+ const common={model,name:model==='gemini'?'جيميني':'غروك',get,run,read,storage,
   search(query='',genre='All',availability='All'){
    get('search-input').value=query;get('genre-filter').value=genre==='All'?(model==='grok'?'all':'ALL'):genre;
    if(model==='grok')get('status-filter').value=availability==='All'?'all':availability==='Available'?'available':'borrowed';
@@ -84,10 +84,13 @@ for(const model of ['gemini','grok']){
  a.reset();const authentication=await a.loginCheck();
  const bytes=fs.statSync(`dist/${model}/index.html`).size;
  const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
- assert.equal(hash(`dist/${model}/index.html`),hash(`originals/${model}.html`));
- runs.push({name:a.name,model,required,diagnostics,authentication,bytes,sha256:hash(`originals/${model}.html`)});
+ const reference=await adapter(model,"original"),referenceRequired=[];
+ for(const [name,check]of checks){reference.reset();try{await check(reference);referenceRequired.push({name,passed:true});}catch(e){referenceRequired.push({name,passed:false,error:e.message});}}
+ assert.deepEqual(required.map(t=>t.passed),referenceRequired.map(t=>t.passed),'Arabic localization must preserve original test outcomes');
+ assert(fs.readFileSync(`dist/${model}/index.html`,'utf8').includes('lang="ar" dir="rtl"'));
+ runs.push({name:a.name,model,required,diagnostics,authentication,bytes,originalBytes:fs.statSync(`originals/${model}.html`).size,referenceRequired,localizedSha256:hash(`dist/${model}/index.html`),sha256:hash(`originals/${model}.html`)});
 }
-const result={date:'2026-11-28',requiredTests:checks.length,method:'Node VM execution of original functions and event handlers with DOM/localStorage substitutes. Identical three-title, three-copy fixture; fixed date 28 November 2026 at noon UTC. Grok shared tests run as an authorized local administrator; login tested separately. No source repairs or shared business logic.',runs};
+const result={date:'2026-11-28',requiredTests:checks.length,method:'Node VM execution of original functions and event handlers with DOM/localStorage substitutes. Identical three-title, three-copy fixture; fixed date 28 November 2026 at noon UTC. Grok shared tests run as an authorized local administrator; login tested separately. Arabic presentation localized; original English files preserved. Both original and localized scripts run the same tests, with matching outcomes.',runs};
 fs.writeFileSync('dist/results.json',JSON.stringify(result,null,2));
 console.log(JSON.stringify(runs.map(r=>({name:r.name,passed:r.required.filter(t=>t.passed).length,total:checks.length,diagnostics:r.diagnostics,authentication:r.authentication,bytes:r.bytes})),null,2));
 if(runs.some(r=>r.required.some(t=>!t.passed)))process.exitCode=1;

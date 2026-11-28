@@ -1,17 +1,21 @@
-# Gemini vs Grok — independent library project
+# مقارنة جيميني وغروك — النسخة العربية
 
-[Live site](https://milak-web.github.io/gemini-grok-library-comparison/) · [GitHub repository](https://github.com/milak-web/gemini-grok-library-comparison)
+[الموقع المباشر](https://milak-web.github.io/gemini-grok-library-comparison/) · [المستودع](https://github.com/milak-web/gemini-grok-library-comparison)
 
-The user supplied FolioDesk as Gemini's implementation and library-manager.html as Grok's implementation of the same library borrowing prompt. This project is separate from the previous Codex–DeepSeek comparison.
+مشروع مستقل لمقارنة تطبيقَي إدارة المكتبات المقدمين من المستخدم: مكتبة فوليو من جيميني، وإدارة المكتبة من غروك. عُرّبت الواجهات والرسائل والتواريخ والبيانات التجريبية واتجاه العرض، مع الحفاظ على قواعد الإعارة والصلاحيات والمعرّفات ومفاتيح التخزين الأصلية.
 
-`npm start` serves http://127.0.0.1:18949. `npm test` runs the common logic tests and additional diagnostics. `npm run report` generates the printable report. Python and Node.js are used; no npm packages need installing.
+## التشغيل
 
-Home, Gemini, Grok, and Results stay visible in the top navigation. App frames remain loaded when switching views. Grok's initial demo administrator is username `admin`, password `admin`.
+نفّذ `npm start` وافتح http://127.0.0.1:18949. نفّذ `npm test` للاختبارات و`npm run report` لتوليد التقرير. يعيد `python localize.py` إنشاء الواجهات العربية من النسخ الإنجليزية المؤرشفة. لا تحتاج إلى تنزيل حزم إضافية.
 
-Both app HTML files are preserved byte for byte in dist/ and originals/. Hash equality is asserted by the test harness. The shared fixture has three titles and one copy each. Grok tests run as a locally authorized administrator; login is verified separately. Browser checks are recorded separately from Node logic tests. No model generation time, cost, or loading speed is invented.
+يبقى شريط الرئيسية / جيميني / غروك / النتائج ظاهرًا، ويحفظ شاشة كل تطبيق عند التبديل. دخول مدير غروك التجريبي: اسم المستخدم `admin` وكلمة المرور `admin`.
 
-These are browser-local demonstrations. Grok's role and password data are not server-enforced. Neither app has a shared database. Keep all data fictional when demonstrating them.
+## سلامة المقارنة
 
-For GitHub Pages, publish the contents of dist/ at the repository site root; all app and report links are relative and work with a repository URL prefix.
+حُفظت الأصول الإنجليزية دون تعديل في `originals/`. تقارن الاختبارات نتائج الحالات الست عشرة في الأصول والنسخ العربية. ملف `localization-audit.json` يوثق فحص بنية الدوال بعد استبعاد نصوص العرض. التعديلات خاصة باللغة والعرض وتحديث النصوص التجريبية المحفوظة سابقًا؛ لم تُدمج آلية العمل أو تُعدّل صلاحيات الدخول.
 
-The full source is on `main`; GitHub Pages publishes `gh-pages` from its root. After changes, run tests and regenerate the report, commit and push `main`, then run `git subtree push --prefix dist origin gh-pages`.
+يوضح التقرير حدود اختبارات المتصفح وملاحظة عرض رسالة المنع في لوحة غروك. لا يتضمن أزمنة أو تكاليف توليد غير مقدمة من المستخدم. التطبيقان تجريبيان وتُحفظ بياناتهما في المتصفح، ولا توجد قاعدة بيانات مشتركة أو مصادقة على الخادم.
+
+## النشر
+
+الكود الكامل على فرع `main`، والموقع منشور من جذر فرع `gh-pages`. بعد التعديل والاختبار وتوليد التقرير، احفظ التغييرات وادفع فرع `main`، ثم نفّذ `git subtree push --prefix dist origin gh-pages`.

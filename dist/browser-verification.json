@@ -3,18 +3,65 @@
   "date": "2026-11-28",
   "environment": "Codex in-app browser, local server 127.0.0.1:18949, default viewport",
   "sharedChecks": [
-    {"check":"Catalog renders", "Gemini":true, "Grok":true},
-    {"check":"Author search shows the matching title", "Gemini":true, "Grok":true},
-    {"check":"Borrowing creates an active loan", "Gemini":true, "Grok":true},
-    {"check":"Default loan is due December 12 for a November 28 checkout", "Gemini":true, "Grok":true},
-    {"check":"Active loan persists after refreshing the shell", "Gemini":true, "Grok":true},
-    {"check":"Return restores availability", "Gemini":true, "Grok":true},
-    {"check":"Add and edit a disposable test book", "Gemini":true, "Grok":true},
-    {"check":"Delete the disposable test book", "Gemini":true, "Grok":true}
+    {
+      "check": "Catalog renders",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Author search shows the matching title",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Borrowing creates an active loan",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Default loan is due December 12 for a November 28 checkout",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Active loan persists after refreshing the shell",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Return restores availability",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Add and edit a disposable test book",
+      "Gemini": true,
+      "Grok": true
+    },
+    {
+      "check": "Delete the disposable test book",
+      "Gemini": true,
+      "Grok": true
+    }
   ],
   "grokLogin": "Seeded local administrator login admin/admin accepted. Session survived refresh.",
   "navigation": "Home, Gemini, Grok, and Results verified; switching preserved app screens.",
   "visualIssue": "Grok showed the Admin Only access-denied banner while signed in as Administrator, alongside the functional Manage Books panel. The admin-denied element had a hidden attribute but remained visible. Original app retained unchanged.",
   "consoleObservation": "Two MutationObserver.observe parameter errors were returned without source URLs. Neither submitted source contains MutationObserver. Attribution remains unresolved; no tested workflow was blocked.",
-  "limits": "No formal mobile-device matrix, accessibility audit, cross-browser test, or speed benchmark. Functional workflow completion does not imply a flawless UI. Preview storage is not bundled in deployment."
+  "limits": "No formal mobile-device matrix, accessibility audit, cross-browser test, or speed benchmark. Functional workflow completion does not imply a flawless UI. Preview storage is not bundled in deployment.",
+  "arabicVerification": {
+    "date": "2026-11-28",
+    "locale": "ar-LY",
+    "direction": "rtl",
+    "checks": [
+      "عرض الواجهات العربية واتجاهها",
+      "عرض البيانات التجريبية المحفوظة سابقًا بالعربية",
+      "البحث عن المؤلف بالعربية في التطبيقين",
+      "استعارة كتاب وإرجاعه في التطبيقين",
+      "إضافة كتاب عربي وتعديله وحذفه في التطبيقين",
+      "عرض تاريخ الإرجاع بالعربية في غروك",
+      "التبديل بين الرئيسية والتطبيقين والنتائج"
+    ],
+    "result": "نجحت العمليات المرصودة مع الحفاظ على بنية التطبيقين."
+  }
 }

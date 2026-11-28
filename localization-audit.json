@@ -1,0 +1,220 @@
+{
+  "method": "AST comparison ignoring presentation string values; sample-data migration, role label presentation, and date locale excluded",
+  "functions": [
+    {
+      "model": "gemini",
+      "function": "daysOffsetISO",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "todayISO",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "saveState",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "activeLoansForBook",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "availableCopies",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "isOverdue",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "isDueSoon",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "escapeHTML",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "renderStats",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "renderGenreFilter",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "renderCatalog",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "renderLoans",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "renderAdminTable",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "renderAll",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "syncDueDateFromDays",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "openBorrowModal",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "closeBorrowModal",
+      "structurePreserved": true
+    },
+    {
+      "model": "gemini",
+      "function": "resetAdminForm",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "hashPassword",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "isLoggedIn",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "isAdmin",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "todayISO",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "addDays",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "isOverdue",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "daysUntilDue",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "handleLogin",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "handleRegister",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "logout",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "openBorrowModal",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "confirmBorrow",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "returnBook",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "openBookForm",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "saveBook",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "deleteBook",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "deleteUser",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "promoteUser",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "demoteUser",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "openModal",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "closeModals",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "showConfirm",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "switchView",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "refresh",
+      "structurePreserved": true
+    },
+    {
+      "model": "grok",
+      "function": "init",
+      "structurePreserved": true
+    }
+  ]
+}

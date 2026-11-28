@@ -1,4 +1,4 @@
-const pages={gemini:{src:'gemini/',title:'Gemini — FolioDesk'},grok:{src:'grok/',title:'Grok — Library Manager'},report:{src:'report.html',title:'Comparison results'}};
+const pages={gemini:{src:'gemini/',title:'جيميني — مكتبة فوليو'},grok:{src:'grok/',title:'غروك — إدارة المكتبة'},report:{src:'report.html',title:'نتائج المقارنة'}};
 const workspace=document.getElementById('workspace');
 const frames=new Map();
 function showView(){
@@ -22,7 +22,7 @@ function showView(){
   workspace.appendChild(frame);frames.set(view,frame);
  }
  frames.forEach((frame,name)=>frame.hidden=name!==view);
- document.title=embedded?pages[view].title+' | Library Studio':'Library Studio — Gemini × Grok';
+ document.title=embedded?pages[view].title+' | استوديو المكتبة':'استوديو المكتبة — جيميني وغروك';
 }
 document.addEventListener('click',event=>{
  const link=event.target.closest('a');
